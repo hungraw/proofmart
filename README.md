@@ -4,7 +4,7 @@
 
 <p align="center">Buy and sell the winning photos of <a href="https://poidh.xyz">poidh</a> bounties on Arbitrum, Base and Ethereum.</p>
 
-<p align="center"><a href="https://poidh-marketplace.pages.dev"><b>Open the app</b></a></p>
+<p align="center"><a href="https://proofmarket.pages.dev"><b>Open the app</b></a></p>
 
 <br>
 
@@ -90,7 +90,7 @@ The reissue mints in batches of 40 and resumes where it stopped. On Arbitrum, cr
 The app is static. `app/_headers` stops other sites framing it on Cloudflare Pages.
 
 ```bash
-npx wrangler pages deploy app --project-name poidh-marketplace
+npx wrangler pages deploy app --project-name proofmarket
 ```
 
 ## Licence
