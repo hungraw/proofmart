@@ -1,0 +1,18 @@
+[profile.default]
+solc = "0.8.39"
+evm_version = "cancun"
+optimizer = false
+remappings = ["@openzeppelin/=lib/openzeppelin-contracts/", "forge-std/=lib/forge-std/src/"]
+no_match_contract = "Fork" # live fork tests: FOUNDRY_PROFILE=fork forge test
+fs_permissions = [{ access = "read", path = "../remint" }]
+
+[profile.default.optimizer_details]
+yul = false
+
+[fuzz]
+runs = 10000
+
+[profile.fork]
+match_contract = "Fork"
+no_match_contract = "^$"
+fs_permissions = [{ access = "read", path = "../remint" }]
