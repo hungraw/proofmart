@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b6gt98g5ouM8/d5CxbYM7GtzFXAlcXLXjjz2rW1npZA='; style-src 'sha256-2f/Pt43+dtpnqZvcQXTEtyQNIFp6OXOSMQgfEDj5RbY='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0/DY0m364VdinsaO0X2DUdDrM5mQDhgalNf7SThRy8='; style-src 'sha256-2f/Pt43+dtpnqZvcQXTEtyQNIFp6OXOSMQgfEDj5RbY='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -852,7 +852,8 @@ function yours() {
   const render = () => {
     const rows = sets[S.own], past = S.own === "history";
     if (past) return list.replaceChildren(h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "sold for"), h("span")),
-      ...(S.sold === null ? [0, 1, 2].map(skRow) : rows.map(soldRow)), ...(S.soldFailed?.length ? [h("p", {class: "note err"}, `could not load history on ${S.soldFailed.join(", ")}`)] : rows.length ? [] : [h("p", {class: "empty"}, "nothing sold yet")]));
+      ...(S.sold === null ? [0, 1, 2].map(skRow) : rows.length ? rows.map(soldRow) : S.soldFailed?.length ? [] : [h("p", {class: "empty"}, "nothing sold yet")]),
+      ...(S.sold !== null && S.soldFailed?.length ? [h("p", {class: "note err"}, `could not load history on ${S.soldFailed.join(", ")}`)] : []));
     list.replaceChildren(h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "price"), h("span")),
       ...(rows.length ? rows.map(item) : checking ? [0, 1, 2].map(skRow) : [h("p", {class: "empty"}, S.failed.length && S.own !== "unlisted" ? `could not load listings on ${S.failed.join(", ")}` : S.own === "listed" ? "nothing listed" : "no poidh nfts in this wallet")]), addById());
   };
@@ -888,7 +889,7 @@ async function scanSold(id, me) {
       const ids = Object.keys(c.listed).map((x) => "0x" + pad(BigInt(x)));
       for (let k = 0; k < ids.length; k += IDS_PER_QUERY)
         for (const l of await rpc(id, "eth_getLogs", [{...range, topics: [TOPIC.buy, ids.slice(k, k + IDS_PER_QUERY)]}]))
-          c.sold[BigInt(l.topics[1]).toString()] = {at: Number(l.blockTimestamp || 0), block: Number(l.blockNumber)};
+          if (l.topics[0] === TOPIC.buy) c.sold[BigInt(l.topics[1]).toString()] = {at: Number(l.blockTimestamp || 0), block: Number(l.blockNumber)};
     } catch (err) {
       if (step <= LOG_MIN) throw err;
       step = Math.max(LOG_MIN, step >> 1);
@@ -906,7 +907,8 @@ async function loadSold() {
   const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
     try {
       const c = await scanSold(+id, me);
-      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]).map(([k, b]) => {
+      const active = new Set(S.items.filter((i) => i.chain === +id).map((i) => BigInt(i.id).toString()));
+      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k] && !active.has(k)).map(([k, b]) => {
         const l = c.listed[k];
         return {collection: l.collection, tokenId: BigInt(l.tokenId), price: BigInt(l.price), at: b.at, block: b.block};
       }));
