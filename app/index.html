@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6294wdKLyCKUB+dUfY+n/tlkouajp71/XLq/tf1laEg='; style-src 'sha256-2f/Pt43+dtpnqZvcQXTEtyQNIFp6OXOSMQgfEDj5RbY='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b6gt98g5ouM8/d5CxbYM7GtzFXAlcXLXjjz2rW1npZA='; style-src 'sha256-2f/Pt43+dtpnqZvcQXTEtyQNIFp6OXOSMQgfEDj5RbY='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -866,20 +866,51 @@ function yours() {
     list);
 }
 
-// Your sales: your Listed events joined with the market's Sold events
+// Your sales: your Listed events joined with the market's Sold events.
+// Public nodes cap how many blocks one eth_getLogs may span, so the range is read in chunks; a refused chunk
+// is halved and retried down to LOG_MIN blocks. Progress is saved per chain and wallet after every chunk, so a
+// visit only reads blocks newer than the last one, and a failed visit resumes where it stopped.
+const LOG_STEP = 5000, LOG_MIN = 250, LOG_REORG = 64, IDS_PER_QUERY = 100;
+const soldKey = (id, me) => `sold:${id}:${me.toLowerCase()}:${MARKET}`;
+function soldCache(id, me) {
+  try { const c = JSON.parse(localStorage.getItem(soldKey(id, me))); if (c && Number.isInteger(c.to) && c.listed && c.sold) return c; } catch {}
+  return {to: CHAINS[id].from - 1, listed: {}, sold: {}};
+}
+async function scanSold(id, me) {
+  const c = soldCache(id, me), head = Number(await rpc(id, "eth_blockNumber", []));
+  const safe = head - LOG_REORG; // blocks at or below this are treated as final and never re-read
+  let step = LOG_STEP;
+  for (let lo = Math.max(CHAINS[id].from, c.to + 1); lo <= head;) {
+    const hi = Math.min(lo + step - 1, head), range = {address: MARKET, fromBlock: "0x" + lo.toString(16), toBlock: "0x" + hi.toString(16)};
+    try {
+      for (const l of await rpc(id, "eth_getLogs", [{...range, topics: [TOPIC.list, null, "0x" + pad(me)]}]))
+        c.listed[BigInt(l.topics[1]).toString()] = {collection: "0x" + l.topics[3].slice(26), tokenId: word(l.data, 0).toString(), price: word(l.data, 1).toString()};
+      const ids = Object.keys(c.listed).map((x) => "0x" + pad(BigInt(x)));
+      for (let k = 0; k < ids.length; k += IDS_PER_QUERY)
+        for (const l of await rpc(id, "eth_getLogs", [{...range, topics: [TOPIC.buy, ids.slice(k, k + IDS_PER_QUERY)]}]))
+          c.sold[BigInt(l.topics[1]).toString()] = {at: Number(l.blockTimestamp || 0), block: Number(l.blockNumber)};
+    } catch (err) {
+      if (step <= LOG_MIN) throw err;
+      step = Math.max(LOG_MIN, step >> 1);
+      continue;
+    }
+    lo = hi + 1;
+    c.to = Math.min(hi, safe);
+    try { localStorage.setItem(soldKey(id, me), JSON.stringify(c)); } catch {}
+  }
+  return c;
+}
 async function loadSold() {
   const me = S.account, e = epoch, failed = [];
   S.sold = null;
-  const found = await Promise.all(Object.entries(CHAINS).map(async ([id, c]) => {
-    const logs = (topics) => rpc(+id, "eth_getLogs", [{address: MARKET, fromBlock: "0x" + c.from.toString(16), toBlock: "latest", topics}]);
+  const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
     try {
-      const [listed, sold] = await Promise.all([logs([TOPIC.list, null, "0x" + pad(me)]), logs([TOPIC.buy])]);
-      const at = new Map(sold.map((l) => [l.topics[1], l]));
-      return await describe(+id, listed.filter((l) => at.has(l.topics[1])).map((l) => {
-        const b = at.get(l.topics[1]);
-        return {collection: "0x" + l.topics[3].slice(26), tokenId: word(l.data, 0), price: word(l.data, 1), at: Number(b.blockTimestamp || 0), block: Number(b.blockNumber)};
+      const c = await scanSold(+id, me);
+      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]).map(([k, b]) => {
+        const l = c.listed[k];
+        return {collection: l.collection, tokenId: BigInt(l.tokenId), price: BigInt(l.price), at: b.at, block: b.block};
       }));
-    } catch { failed.push(c.name); return []; }
+    } catch (err) { console.warn("history on " + ch.name + " failed:", err); failed.push(ch.name); return []; }
   }));
   if (e !== epoch || S.account !== me) return;
   S.sold = found.flat().sort((a, b) => b.at - a.at || b.block - a.block);
