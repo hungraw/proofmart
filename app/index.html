@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k6kvVrADwcz+vbBFOPWnxLD855tLw+e56+GVbelE1ns='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IHIiz8D0YQLIr5wd4P6RAER3oOf1OL0eNBTaHjb3p2E='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -318,13 +318,18 @@ function rpc(id, method, params, urls = rpcList(id)) {
 }
 // Last resort once every node has failed: the visitor's own wallet, if it already sits on this chain. Reads only, so it never
 // prompts, and it works before connecting. Keeps the site usable (the onchain copy too) if all public nodes go away.
-const WALLET_READS = /^eth_(call|getLogs|blockNumber|getBlockByNumber|getTransactionReceipt|getCode)$/;
+const WALLET_READS = /^eth_(call|blockNumber|getTransactionReceipt|getCode)$/; // no log scans: they queue up in the wallet and block its connect prompt
+let walletReads = 0;
 async function viaWallet(id, method, params) {
   let w = null;
   try { w = S.wallet || providers[0]?.provider || window.ethereum; } catch {} // providers is declared further down
-  if (!w || !WALLET_READS.test(method)) throw new Error("no wallet");
-  if ((await w.request({method: "eth_chainId"})) !== "0x" + id.toString(16)) throw new Error("wallet on another chain");
-  return w.request({method, params});
+  if (!w || !WALLET_READS.test(method) || walletReads >= 2 || connecting) throw new Error("no wallet");
+  const limit = (q) => Promise.race([q, new Promise((_, no) => setTimeout(() => no(new Error("wallet did not answer")), 8000))]);
+  walletReads++;
+  try {
+    if ((await limit(w.request({method: "eth_chainId"}))) !== "0x" + id.toString(16)) throw new Error("wallet on another chain");
+    return await limit(w.request({method, params}));
+  } finally { walletReads--; }
 }
 async function post(url, method, params) {
   const r = await fetch(url, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({jsonrpc: "2.0", id: 1, method, params}), signal: AbortSignal.timeout(15000)});
@@ -560,17 +565,19 @@ window.addEventListener("eip6963:announceProvider", (e) => {
 });
 window.dispatchEvent(new Event("eip6963:requestProvider"));
 const wired = new WeakSet();
+let connecting = false; // a connect prompt is open: keep the wallet free for it
 let epoch = 0; // bumps on any wallet account or chain change, cancelling a pending action
 
 async function connect(p, after, silent) {
   const b = $("walletBtn");
   if (b.disabled) return;
-  b.disabled = true; b.textContent = "connecting…";
+  if (!silent) { b.disabled = true; b.textContent = "connecting…"; connecting = true; }
   try {
-    const [a] = await p.provider.request({method: silent ? "eth_accounts" : "eth_requestAccounts"});
-    if (!a) return;
+    const ask = p.provider.request({method: silent ? "eth_accounts" : "eth_requestAccounts"});
+    const [a] = silent ? await Promise.race([ask, new Promise((ok) => setTimeout(() => ok([]), 5000))]) : await ask; // a quiet check never waits long
+    if (!a || S.account) return;
     S.wallet = p.provider; S.account = a.toLowerCase(); localStorage.setItem("wallet", walletName(p));
-  } finally { b.disabled = false; draw(false); }
+  } finally { if (!silent) { b.disabled = false; connecting = false; } draw(false); }
   if (!wired.has(p.provider)) { // once per provider, however often it reconnects
     wired.add(p.provider);
     p.provider.on?.("accountsChanged", (x) => { if (S.wallet !== p.provider) return; forget(); S.account = x[0]?.toLowerCase() || null; closePanel(); refreshMine(); });
@@ -1158,6 +1165,7 @@ async function scanChain(id) {
       else c.sold[k] = [Number(l.blockTimestamp || times.get(l.blockNumber)), Number(l.blockNumber)];
     }
     lo = hi + 1;
+    step = Math.min(ch.logStep, step * 2); // a busy node (429) no longer leaves the scan crawling at LOG_MIN for good
     c.to = Math.min(hi, safe);
     try { localStorage.setItem(logKey(id), JSON.stringify(c)); } catch {}
   }
@@ -1244,6 +1252,7 @@ function sellerView() {
 
 // ---------- stats pill: listed, 30-day volume and floor, for the network filter in use ----------
 async function loadStats() {
+  setTimeout(() => { let late = false; for (const id in CHAINS) if (S.stats[id] === undefined) { S.stats[id] = null; late = true; } if (late) pill(); }, 12000);
   await Promise.all(Object.keys(CHAINS).map(async (id) => {
     try {
       const c = await scanLogs(+id), since = Date.now() / 1000 - 30 * 86400;
