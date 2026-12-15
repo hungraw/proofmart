@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3mQVJtuKvU6rakLpUhGrke7Puj88JZJJV0PHSRwCu8s='; style-src 'sha256-jFAC0oECZYcI/IhPSqkICLkLjbiM6SPU+Tey4sfCu9M='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eWGLk7OxuLx5JRjojlZR44WOwJAxY6D/G6LTm//hQbg='; style-src 'sha256-/juTgZBUQ3LJUvxMzRRYPGFYnlPRtazgItcEoCE9u3I='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -26,9 +26,15 @@ a{color:var(--chip-ink)}
 header{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--bar);position:sticky;top:0;z-index:2}
 .logo{font:500 15px var(--mono);color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative}.logo svg{width:20px;height:20px}.logo b{color:#2e83db;font-weight:700}:root[data-theme=poidh] .logo b,:root[data-theme=xmas] .logo b{color:#e84c4c}
 .logo .hat{display:none;position:absolute;left:-5px;top:-11px;width:17px;height:17px;transform:rotate(-18deg)}:root[data-theme=xmas] .logo .hat{display:block}
-.pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:30px;border-radius:999px;background:linear-gradient(#f5faff,#e5f1fe);border:1px solid #cde2fa;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(46,131,219,.1);font-size:12px;color:#5b88b8;white-space:nowrap}
-.pill>span{display:flex;align-items:baseline;gap:6px;padding:0 15px;line-height:28px}.pill>span+span{border-left:1px solid #cde2fa}.pill b{font:500 12.5px var(--mono);color:#1b63ad}.pill .sk{display:inline-block;width:34px;height:.75em;margin:0}
-:root[data-theme=poidh] .pill,:root[data-theme=xmas] .pill{background:rgba(120,190,255,.12);border-color:rgba(150,205,255,.28);box-shadow:none;color:rgba(205,230,255,.7)}:root[data-theme=poidh] .pill>span+span,:root[data-theme=xmas] .pill>span+span{border-color:rgba(150,205,255,.28)}:root[data-theme=poidh] .pill b,:root[data-theme=xmas] .pill b{color:#cfe8ff}
+.pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:30px;border-radius:9px;background:linear-gradient(180deg,rgba(247,251,255,.94),rgba(218,235,255,.6));-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border:.5px solid rgba(70,140,215,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(110,170,235,.14),0 1px 2px rgba(20,80,160,.06),0 6px 18px -6px rgba(30,110,210,.3);font-size:11.5px;color:#6a92be;white-space:nowrap;letter-spacing:.01em}
+.pill>span{position:relative;display:flex;align-items:baseline;gap:6px;padding:0 14px;line-height:28px}.pill>span+span::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:linear-gradient(transparent,rgba(70,140,215,.35),transparent)}.pill b{font:600 12.5px var(--mono);color:#0f4f94;letter-spacing:-.01em}.pill .sk{display:inline-block;width:34px;height:.75em;margin:0}
+:root[data-theme=poidh] .pill,:root[data-theme=xmas] .pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(150,205,255,.06));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -6px rgba(0,0,0,.5);color:rgba(215,235,255,.62)}:root[data-theme=poidh] .pill>span+span::before,:root[data-theme=xmas] .pill>span+span::before{background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}:root[data-theme=poidh] .pill b,:root[data-theme=xmas] .pill b{color:#eaf5ff}
+header{background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.card{position:relative}.card .meta{justify-content:flex-end}.card .price{text-align:right}
+.corner{position:absolute;left:-1px;bottom:-1px;width:24px;height:24px;background:var(--c);border-bottom-left-radius:12px;-webkit-mask:radial-gradient(circle at 100% 0,transparent 17px,#000 17.5px);mask:radial-gradient(circle at 100% 0,transparent 17px,#000 17.5px)}.c42161{--c:#7cc3f5}.c8453{--c:#0052ff}.c1{--c:#627eea}
+.usd{display:block;color:var(--mute);font:11px var(--sans);text-align:right}.usd:empty{display:none}.buybox .pay b{display:inline}.buybox .pay .usd{display:inline;font:13px var(--mono);margin-left:8px}
+.facts a{font:13px var(--mono);text-decoration:none}.facts a:hover{text-decoration:underline}
+.shead .back{font-size:13px;color:var(--mute);text-decoration:none}.shead .back:hover{color:var(--fg)}.sname{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:10px}.sname h1{font-size:34px}.addr{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;cursor:copy}.slinks{display:flex;gap:14px;font:12px var(--mono)}.slinks a{color:var(--mute);text-decoration:none}.slinks a:hover{color:var(--chip-ink)}
 @media(max-width:1060px){header{flex-wrap:wrap}.pill{position:static;transform:none;order:9;margin:0 auto}}
 :root[data-theme=xmas] header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;background:radial-gradient(circle at 6px 7px,#ff4d4d 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 24px 7px,#3ddc84 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 42px 7px,#ffd24d 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 60px 7px,#5cb8ff 3px,transparent 3.6px) 0 0/72px 12px repeat-x,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 2px/100% 1px no-repeat;animation:chase 2.4s steps(4) infinite}@keyframes chase{to{background-position:72px 0,72px 0,72px 0,72px 0,0 2px}}
 :root[data-theme=xmas] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 140px 90px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 220px,#fff 50%,transparent 51%);background-size:260px 260px,260px 260px,260px 260px,260px 260px;animation:snow 22s linear infinite}@keyframes snow{to{background-position:40px 260px,-30px 260px,20px 260px,-10px 260px}}
@@ -143,7 +149,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bar);pa
 @media(max-width:900px){.rows{grid-template-columns:1fr}.side{display:none}}
 @media(max-width:760px){.cols,.coll,.irow .price{display:none}.cols+.item{border-top:0}.irow{grid-template-columns:44px minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:6px}.irow .ph{width:44px;height:44px;grid-row:span 2}.tt{grid-row:span 2}.tt small{display:block}.irow .chip{justify-self:end}.sell{margin-left:0}.owedbar{margin:0}.search{width:100%}.inv{padding:4px 14px}}
 @media(max-width:640px){header{padding:12px 16px;gap:8px}.right{gap:6px}#walletBtn{padding:8px 10px}nav button{padding:6px 8px}.owed{display:none}.wide{display:none}.owedbar .orow{gap:10px}h1{font-size:28px}.bar{padding-top:18px}.bar,main,footer{padding-left:16px;padding-right:16px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.logo span{display:none}.right .btn{padding:7px 10px}.card .meta{flex-direction:column;align-items:flex-start;gap:4px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.logo span{display:none}.right .btn{padding:7px 10px}.card .meta{flex-direction:column;align-items:flex-end;gap:4px}
  .panel{top:auto;left:0;width:auto;max-height:88vh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;transform:translateY(100%)}}
 </style>
 </head>
@@ -708,7 +714,7 @@ function draw(content = true) {
   pill();
   if (!content) return;
   const was = document.activeElement, sel = was?.matches("input") && [was.selectionStart, was.selectionEnd];
-  $("view").replaceChildren(S.tab === "browse" ? browse() : yours());
+  $("view").replaceChildren(S.tab === "browse" ? browse() : S.tab === "seller" ? sellerView() : yours());
   // a background redraw keeps focus and caret in the search box or the kept finder
   const now = was?.isConnected ? was : was?.matches(".search input") && document.querySelector(".search input");
   if (now && now !== document.activeElement) { now.focus(); if (sel) now.setSelectionRange(...sel); }
@@ -752,7 +758,8 @@ function browse() {
     main);
 }
 
-const card = (i) => h("button", {class: "card", onclick: () => openItem(i)}, media(i.image, i.claim), h("div", {class: "t"}, cut(i.title || i.claim, 90)), h("div", {class: "meta"}, h("span", {class: "tag", html: ICON[i.chain], title: CHAINS[i.chain].name}), h("span", {class: "price"}, xi(i.price))));
+const card = (i) => h("button", {class: "card", onclick: () => openItem(i)}, media(i.image, i.claim), h("div", {class: "t"}, cut(i.title || i.claim, 90)),
+  h("div", {class: "meta"}, h("span", {class: "price"}, xi(i.price), usdNode(i.price))), h("i", {class: "corner c" + i.chain, role: "img", "aria-label": CHAINS[i.chain].name, title: CHAINS[i.chain].name}));
 function listView(items) {
   const side = h("aside", {class: "side"});
   new ResizeObserver(() => (side.style.top = Math.min(84, innerHeight - side.offsetHeight - 16) + "px")).observe(side); // taller than the window: stick by its bottom
@@ -766,7 +773,7 @@ function listView(items) {
   };
   const rows = h("div", {}, items.map((i) => {
     const row = i.row ||= h("button", {class: "row"},
-      media(i.image, i.claim), h("div", {class: "t"}, cut(i.title || i.claim, 80), h("small", {}, tag(i))), h("span", {class: "hide tag", html: ICON[i.chain]}, CHAINS[i.chain].name), h("span", {class: "mono hide"}, "#" + i.tokenId), h("span", {class: "price"}, xi(i.price)));
+      media(i.image, i.claim), h("div", {class: "t"}, cut(i.title || i.claim, 80), h("small", {}, tag(i))), h("span", {class: "hide tag", html: ICON[i.chain]}, CHAINS[i.chain].name), h("span", {class: "mono hide"}, "#" + i.tokenId), h("span", {class: "price"}, xi(i.price), usdNode(i.price)));
     row.classList.remove("on");
     row.onclick = () => innerWidth > 900 ? show(i, row) : openItem(i);
     return row;
@@ -796,10 +803,10 @@ function detail(i, inPanel) {
       h("div", {}, "claim: ", i.url ? h("a", {href: i.url, target: "_blank", rel: "noopener"}, cut(i.claim, 140)) : h("b", {}, cut(i.claim, 140))),
       i.date ? h("div", {}, (i.amount ? `bounty paid ${xi(i.amount)} · ` : "") + `posted ${date(i.date)}`) : null) : null,
     h("div", {class: "facts"},
-      h("div", {}, h("span", {}, "seller"), copy(i.seller)),
+      h("div", {}, h("span", {}, "seller"), h("a", {href: "#seller/" + i.seller, title: "all listings by " + i.seller, onclick: (e) => { e.preventDefault(); openSeller(i.seller); }}, short(i.seller))),
       h("div", {}, h("span", {}, "listing"), copy(i.id))),
     h("div", {class: "buybox"},
-      h("div", {}, h("small", {}, mineL ? "your price" : "you pay"), h("b", {title: i.price + " wei"}, xi(i.price))),
+      h("div", {}, h("small", {}, mineL ? "your price" : "you pay"), h("div", {class: "pay"}, h("b", {title: i.price + " wei"}, xi(i.price)), usdNode(i.price, (v) => `(~${v} USD)`))),
       mineL ? h("button", {class: "btn", onclick: (e) => act(e.currentTarget, (st) => send(i.chain, i.market, call("0x40e58ee5", BigInt(i.id)), 0n, TOPIC.cancel, i.market, st), "cancelled, the nft is back in your wallet")}, "cancel listing")
         : h("button", {class: "btn primary", onclick: (e) => (S.account ? act(e.currentTarget, async (st) => {
           return send(i.chain, i.market, call("0xd96a094a", BigInt(i.id)), i.price, TOPIC.buy, i.market, st, async () => {
@@ -854,7 +861,7 @@ function openPanel(...kids) {
   x.focus({preventScroll: true});
 }
 function closePanel() {
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (location.hash) history.replaceState(null, "", S.tab === "seller" ? "#seller/" + S.seller : location.pathname + location.search);
   if (!document.body.classList.contains("open")) return;
   document.body.classList.remove("open"); behind(false); $("panel").inert = true;
   back?.focus?.({preventScroll: true});
@@ -863,6 +870,8 @@ const slug = (i) => `${SLUG[i.chain]}/${i.v}/${i.tokenId}`;
 const openItem = (i) => { openPanel(...detail(i, true)); history.replaceState(null, "", "#" + slug(i)); };
 // A link names the network, version and token id, as one NFT has at most one listing.
 function route() {
+  const sm = /^#seller\/(0x[0-9a-fA-F]{40})$/.exec(location.hash);
+  if (sm) { if (S.seller !== sm[1].toLowerCase() || S.tab !== "seller") openSeller(sm[1].toLowerCase()); return true; }
   const m = /^#(arbitrum|base|mainnet)\/(v[123])\/(\d{1,78})$/.exec(location.hash);
   if (!m) return true;
   const chain = +Object.keys(SLUG).find((k) => SLUG[k] === m[1]), done = S.loaded >= 3;
@@ -979,21 +988,82 @@ async function scanChain(id) {
   return c;
 }
 async function loadSold() {
-  const me = S.account, e = epoch, failed = [];
+  const me = S.account, e = epoch;
   S.sold = null;
+  const {rows, failed} = await soldBy(me);
+  if (e !== epoch || S.account !== me) return;
+  S.sold = rows; S.soldFailed = failed;
+  if (S.tab === "yours") draw();
+}
+
+// ---------- usd: Chainlink's ETH/USD feed on Ethereum, read once per visit ----------
+const FEED = "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419";
+const usdNodes = new Set();
+const usdOf = (wei) => { const v = Number(wei) / 1e18 * S.usd; return v >= 100 ? "$" + Math.round(v).toLocaleString("en-US") : "$" + v.toFixed(2); };
+const fillUsd = (el) => (el.textContent = S.usd ? el.wrap(usdOf(el.wei)) : "");
+function usdNode(wei, wrap = (v) => v) {
+  const el = h("small", {class: "usd"});
+  el.wei = wei; el.wrap = wrap; usdNodes.add(el); fillUsd(el);
+  return el;
+}
+async function loadUsd() {
+  try {
+    const d = await read(1, FEED, "0xfeaf968c"), price = Number(word(d, 1)) / 1e8, at = Number(word(d, 3)); // latestRoundData, 8 decimals
+    if (price > 0 && Date.now() / 1000 - at < 2 * 86400) { S.usd = price; usdNodes.forEach((el) => (el.isConnected || el.closest?.(".card") ? fillUsd(el) : usdNodes.delete(el))); }
+  } catch {}
+}
+
+// ---------- seller page ----------
+async function soldBy(a) { // a seller's sales on every chain, newest first
+  const failed = [];
   const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
     try {
       const c = await scanLogs(+id);
-      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]?.[0] === me).map(([k, [at, block]]) => {
+      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]?.[0] === a).map(([k, [at, block]]) => {
         const [, collection, tokenId, price] = c.listed[k];
         return {collection, tokenId: BigInt(tokenId), price: BigInt(price), at, block};
       }));
-    } catch (err) { console.warn("history on " + ch.name + " failed:", err); failed.push(ch.name); return []; }
+    } catch (err) { console.warn("sales on " + ch.name + " failed:", err); failed.push(ch.name); return []; }
   }));
-  if (e !== epoch || S.account !== me) return;
-  S.sold = found.flat().sort((a, b) => b.at - a.at || b.block - a.block);
-  S.soldFailed = failed;
-  if (S.tab === "yours") draw();
+  return {rows: found.flat().sort((x, y) => y.at - x.at || y.block - x.block), failed};
+}
+function openSeller(a) {
+  closePanel();
+  Object.assign(S, {tab: "seller", seller: a, sellerTab: "sale", sellerSold: undefined});
+  history.replaceState(null, "", "#seller/" + a);
+  draw(); scrollTo(0, 0);
+  soldBy(a).then((r) => { if (S.seller !== a) return; S.sellerSold = r; if (S.tab === "seller") draw(); });
+}
+function goBrowse() {
+  closePanel(); S.tab = "browse";
+  history.replaceState(null, "", location.pathname + location.search);
+  draw(); scrollTo(0, 0);
+}
+function sellerView() {
+  const a = S.seller, listed = S.items.filter((i) => i.seller === a).sort(newest), sold = S.sellerSold;
+  const chains = [...new Set([...listed, ...(sold?.rows || [])].map((i) => i.chain))].sort();
+  const out = (href, text) => h("a", {href, target: "_blank", rel: "noopener"}, text + " ↗");
+  const name = h("button", {class: "addr", title: "copy " + a, onclick: () => navigator.clipboard?.writeText(a).then(() => { name.textContent = "copied"; setTimeout(() => (name.textContent = short(a)), 1000); }, () => {})}, short(a));
+  const stat = (k, v) => h("div", {class: "orow"}, h("span", {}, k), h("span", {class: "mono"}, v));
+  const floor = listed.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
+  const list = h("div");
+  const render = () => list.replaceChildren(S.sellerTab === "sale"
+    ? (listed.length ? h("div", {class: "grid"}, listed.map((i) => (i.card ||= card(i)))) : h("p", {class: "empty"}, S.loaded < 3 ? "loading…" : "nothing for sale"))
+    : h("div", {class: "inv"}, h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "sold for"), h("span")),
+        ...(!sold ? [0, 1, 2].map(skRow) : sold.rows.length ? sold.rows.map(soldRow) : [h("p", {class: "empty"}, "nothing sold yet")]),
+        ...(sold?.failed.length ? [h("p", {class: "note err"}, `could not load sales on ${sold.failed.join(", ")}`)] : [])));
+  render();
+  return h("main", {},
+    h("div", {class: "yhead shead"},
+      h("div", {}, h("a", {href: "./", class: "back", onclick: (e) => { e.preventDefault(); goBrowse(); }}, "← browse"),
+        h("div", {class: "sname"}, h("h1", {}, name), h("span", {class: "slinks"}, (chains.length ? chains : [8453]).map((id) => out(`${SCAN[id]}/address/${a}`, SCAN[id].split("//")[1].split(".")[0])), out(`https://poidh.xyz/account/${a}`, "poidh")))),
+      h("div", {class: "owedbar"}, h("div", {class: "ohead"}, h("b", {}, "seller stats")),
+        stat("listed now", String(listed.length)), stat("floor", floor == null ? "–" : xi(floor)),
+        stat("sold", sold ? String(sold.rows.length) : sk()), stat("sold for", sold ? xi(sold.rows.reduce((t, r) => t + r.price, 0n)) : sk()))),
+    h("div", {class: "seg own"}, [["sale", "for sale", listed.length], ["sold", "sold", sold?.rows.length]].map(([k, label, n]) => h("button", {class: k === S.sellerTab ? "on" : "", onclick: (e) => {
+      e.currentTarget.parentNode.querySelector(".on").classList.remove("on"); e.currentTarget.classList.add("on"); S.sellerTab = k; render();
+    }}, label + " ", n == null ? null : h("b", {}, n)))),
+    list);
 }
 
 // ---------- stats pill: listed, 30-day volume and floor, for the network filter in use ----------
@@ -1113,7 +1183,7 @@ function rpcSettings() {
     h("button", {class: "btn gap", onclick: () => { closePanel(); metadata.clear(); checked.clear(); loadAll(); }}, "save and reload"));
 }
 
-document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => { S.tab = b.dataset.tab; S.note = ""; if (S.tab === "yours") { refreshMine(); loadAll(); } else draw(); }));
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => { if (S.tab === "seller") history.replaceState(null, "", location.pathname + location.search); S.tab = b.dataset.tab; S.note = ""; if (S.tab === "yours") { refreshMine(); loadAll(); } else draw(); }));
 $("walletBtn").onclick = (e) => { // connected: first click asks, second click logs out
   const b = e.currentTarget;
   if (!S.account) return chooseWallet();
@@ -1122,13 +1192,14 @@ $("walletBtn").onclick = (e) => { // connected: first click asks, second click l
   forget(); S.wallet = S.account = null;
   localStorage.removeItem("wallet"); draw();
 };
-$("logo").onclick = (e) => { e.preventDefault(); closePanel(); S.tab = "browse"; draw(); scrollTo(0, 0); };
+$("logo").onclick = (e) => { e.preventDefault(); goBrowse(); };
 $("owedChip").onclick = () => { S.tab = "yours"; refreshMine(); };
 $("rpcBtn").onclick = rpcSettings;
 $("scrim").onclick = closePanel;
 addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const z = document.querySelector(".zoom"); z ? z.remove() : closePanel(); });
 loadAll();
 loadStats();
+loadUsd();
 </script>
 </body>
 </html>
