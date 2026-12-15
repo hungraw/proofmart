@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IHIiz8D0YQLIr5wd4P6RAER3oOf1OL0eNBTaHjb3p2E='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QEM8Olp7yDNkGX7HoYf3kVm8AIAXjjS9BeiNhHgZ35s='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -215,14 +215,14 @@ const MARKET = "0x982fdb7ff3d14a9196f1db143ae505715e1f9c61";
 // sha-256 of each market's runtime code; nothing is signed against a market whose code differs
 const CODE = {42161: "ffc0791f6d80e23d310da50626ca1a62b632575fd88030894a0de6ebb7f57f74", 8453: "cec00a6390295a3b7c0720136289d4ecd027cdd958c46861867b862fff5db2b4", 1: "c29ade8b5dfde0c31e2aff0abdb238e045313be7d60d6aadfdfbfc568f7403dd"};
 const CHAINS = {
-  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675, logs: ["https://arbitrum.gateway.tenderly.co"], logStep: 10000000,
+  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.drpc.org", "https://arbitrum.gateway.tenderly.co", "https://arbitrum-one.public.blastapi.io", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675, logs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co"], logStep: 10000000,
     cols: {"0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940": {v: "v1", core: "0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940", page: null},
            "0xb6d8bb6a1af532059fef73ca7deca20dc2b501b2": {v: "v2", core: "0x0aa50ce0d724cc28f8f7af4630c32377b4d5c27d", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 180}}},
-  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base.drpc.org", "https://base-rpc.publicnode.com"], markets: [MARKET], from: 69796342, logs: ["https://base-rpc.publicnode.com"], logStep: 50000,
+  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org", "https://base.gateway.tenderly.co", "https://base-mainnet.public.blastapi.io", "https://1rpc.io/base"], markets: [MARKET], from: 69796342, logs: ["https://base-rpc.publicnode.com"], logStep: 50000,
     cols: {"0x28ca8a9686296cbc0848a4ae0c020e28d9bc8da2": {v: "v2", core: "0xb502c5856f7244dccdd0264a541cc25675353d39", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 986}}},
-  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069, logs: ["https://mainnet.gateway.tenderly.co"], logStep: 1000000,
+  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://rpc.mevblocker.io", "https://rpc.flashbots.net", "https://mainnet.gateway.tenderly.co", "https://eth-mainnet.public.blastapi.io", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069, logs: ["https://mainnet.gateway.tenderly.co", "https://ethereum-rpc.publicnode.com", "https://rpc.mevblocker.io"], logStep: 1000000,
     cols: {"0x9c5f45d5e1382e4058d334d93c6c01442012a4d9": {v: "v3", core: "0xe731dfadbff20542e10d09d26fc71445c70d4232", page: 0}}},
 };
 // runtime code of contracts/src/ListingsReader.sol (forge inspect ListingsReader deployedBytecode --optimize), never deployed:
@@ -601,7 +601,10 @@ function chooseWallet(after) {
         h("a", {href: "https://rnbwapp.com/dapp?url=" + here}, "rainbow")));
 }
 
-async function wallet(method, params = []) { return S.wallet.request({method, params}); }
+async function wallet(method, params = [], ms) { // ms: give up on a wallet that does not answer a plain read
+  const q = S.wallet.request({method, params});
+  return !ms ? q : Promise.race([q, new Promise((_, no) => setTimeout(() => no(new Error("your wallet did not answer; try again")), ms))]);
+}
 async function sha256(hex) {
   const buf = await crypto.subtle.digest("SHA-256", Uint8Array.from(hex.slice(2).match(/../g) || [], (b) => parseInt(b, 16)));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -623,16 +626,16 @@ function decodeError(e) {
 async function send(chain, to, data, value, topic, emitter, status, verify) {
   if (!S.wallet) throw new Error("connect a wallet first");
   const hex = "0x" + chain.toString(16), from = S.account;
-  if ((await wallet("eth_chainId")) !== hex) {
+  if ((await wallet("eth_chainId", [], 20000)) !== hex) {
     status("switch your wallet to " + CHAINS[chain].name);
     await wallet("wallet_switchEthereumChain", [{chainId: hex}]);
   }
-  const mine = epoch, code = await wallet("eth_getCode", [MARKET, "latest"]);
+  const mine = epoch, code = await wallet("eth_getCode", [MARKET, "latest"], 20000);
   if ((await sha256(code)) !== CODE[chain]) throw new Error("the market code on this network is not the published one; nothing was sent");
   if (verify) await verify();
   const tx = {from, to, data, value: "0x" + value.toString(16), chainId: hex};
-  await wallet("eth_call", [tx, "latest"]);
-  if (mine !== epoch || (await wallet("eth_chainId")) !== hex || S.account !== from) throw new Error("wallet changed; try again");
+  await wallet("eth_call", [tx, "latest"], 20000);
+  if (mine !== epoch || (await wallet("eth_chainId", [], 20000)) !== hex || S.account !== from) throw new Error("wallet changed; try again");
   status("confirm in your wallet");
   const hash = await wallet("eth_sendTransaction", [tx]);
   status("waiting for the network · tx " + short(hash));
@@ -640,7 +643,7 @@ async function send(chain, to, data, value, topic, emitter, status, verify) {
     if (Date.now() - t > 600000) throw new Error("not confirmed after 10 minutes; check tx " + short(hash) + " on the explorer");
     await new Promise((ok) => setTimeout(ok, wait));
     // the wallet may have moved to another network meanwhile, so ask this chain's nodes too
-    const r = await wallet("eth_getTransactionReceipt", [hash]).catch(() => null) || await rpc(chain, "eth_getTransactionReceipt", [hash]).catch(() => null);
+    const r = await wallet("eth_getTransactionReceipt", [hash], 5000).catch(() => null) || await rpc(chain, "eth_getTransactionReceipt", [hash]).catch(() => null);
     if (!r) continue;
     // the event must be this call's: same listing id, or for list and withdraw the same arguments
     const ok = !topic || r.logs.some((l) => {
@@ -1143,7 +1146,7 @@ function logCache(id) {
 const scans = {};
 const scanLogs = (id) => (scans[id] ||= scanChain(id).finally(() => delete scans[id])); // callers share a running scan
 async function scanChain(id) {
-  const ch = CHAINS[id], c = logCache(id), urls = [...ch.logs, ...rpcList(id)], hex = (n) => "0x" + n.toString(16);
+  const ch = CHAINS[id], c = logCache(id), urls = [...new Set([...ch.logs, ...rpcList(id)])], hex = (n) => "0x" + n.toString(16);
   const head = Number(await rpc(id, "eth_blockNumber", []));
   const safe = head - LOG_REORG; // blocks at or below this are treated as final and never re-read
   let step = ch.logStep;
@@ -1153,7 +1156,7 @@ async function scanChain(id) {
     try { logs = await rpc(id, "eth_getLogs", [{address: MARKET, fromBlock: hex(lo), toBlock: hex(hi), topics: [[TOPIC.list, TOPIC.buy]]}], urls); }
     catch (err) {
       if (step <= LOG_MIN) throw err;
-      step = Math.max(LOG_MIN, step >> 1);
+      step = Math.max(LOG_MIN, Math.min(step, hi - lo + 1) >> 1); // halve the range actually asked for, not a step bigger than it
       continue;
     }
     const times = new Map(); // block -> timestamp, for nodes that leave blockTimestamp out
@@ -1202,7 +1205,7 @@ async function soldBy(a) { // a seller's sales on every chain, newest first
   const failed = [];
   const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
     try {
-      const c = await scanLogs(+id);
+      const c = await Promise.race([scanLogs(+id), new Promise((_, no) => setTimeout(() => no(new Error("history scan too slow")), 25000))]); // the scan keeps going and saves its place
       return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]?.[0] === a).map(([k, [at, block]]) => {
         const [, collection, tokenId, price] = c.listed[k];
         return {collection, tokenId: BigInt(tokenId), price: BigInt(price), at, block};
