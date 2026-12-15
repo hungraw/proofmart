@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jNqX8KdJCwEnFZRcYAP8UHXWBCGG/L89oWpN9AJ0Q4g='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xsh3FgGXbbPXhcwvLBKTgYAk3wCFWTwhVSLLtKbw2Og='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -234,7 +234,8 @@ const TOPIC = {list: "0x723f73331eaee88eec7fc68ef60ab6ed15e4b90d0472b55eb92fa439
 // ---------- state ----------
 const S = {stats: {}, tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
 const newest = (a, b) => b.listedAt - a.listedAt || b.chain - a.chain || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-const SORTS = [["newest", newest], ["price low", (a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : newest(a, b))], ["price high", (a, b) => (a.price > b.price ? -1 : a.price < b.price ? 1 : newest(a, b))]];
+const SORTS = [["newest", newest], ["price low", (a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : newest(a, b))], ["price high", (a, b) => (a.price > b.price ? -1 : a.price < b.price ? 1 : newest(a, b))],
+  ["bounty size", (a, b) => { const x = a.amount || 0n, y = b.amount || 0n; return x > y ? -1 : x < y ? 1 : newest(a, b); }]]; // biggest original bounty first
 
 // ---------- dom ----------
 function h(tag, props, ...kids) {
@@ -792,7 +793,7 @@ function browse() {
         h("input", {type: "search", value: S.q, placeholder: hint ? `try "${hint}" or a token id` : "search bounties, sellers", "aria-label": "search bounties", oninput: (e) => { S.q = e.target.value; render(); }})),
       seg(["all", 42161, 8453, 1], S.net, (v) => (S.net = v), (v) => CHAINS[v].name, "all networks"),
       count,
-      h("button", {class: "sort", onclick: (e) => { S.sort = (S.sort + 1) % 3; e.currentTarget.lastChild.textContent = SORTS[S.sort][0]; render(); }}, "sort ", h("b", {}, SORTS[S.sort][0])),
+      h("button", {class: "sort", onclick: (e) => { S.sort = (S.sort + 1) % SORTS.length; e.currentTarget.lastChild.textContent = SORTS[S.sort][0]; render(); }}, "sort ", h("b", {}, SORTS[S.sort][0])),
       h("div", {class: "seg"}, Object.keys(VIEW_ICON).map((v) => h("button", {class: v === S.view ? "on" : "", title: v, html: VIEW_ICON[v], onclick: select(() => { S.view = v; localStorage.setItem("view", v); }, v)})))),
     main);
 }
