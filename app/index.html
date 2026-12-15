@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RnoPqkMtEy+lD8OvA+40Z3p5iMikXV39zpt/J10j8zE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DE5BwpRImkTRoLDD+AqIc1rN0slPf9LTFfJb9mqwEcE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -287,13 +287,23 @@ function rpc(id, method, params, urls = rpcList(id)) {
     const start = () => {
       clearTimeout(timer);
       if (done) return;
-      if (next >= urls.length) { if (!running) reject(last || new Error("no node answered for " + CHAINS[id].name)); return; }
+      if (next >= urls.length) { if (!running) viaWallet(id, method, params).then(resolve, () => reject(last || new Error("no node answered for " + CHAINS[id].name))); return; }
       running++;
       ask(urls[next++]).then((r) => { done = true; clearTimeout(timer); resolve(r); }, (e) => { last = e; running--; start(); });
       timer = setTimeout(start, HEDGE);
     };
     start();
   });
+}
+// Last resort once every node has failed: the visitor's own wallet, if it already sits on this chain. Reads only, so it never
+// prompts, and it works before connecting. Keeps the site usable (the onchain copy too) if all public nodes go away.
+const WALLET_READS = /^eth_(call|getLogs|blockNumber|getBlockByNumber|getTransactionReceipt|getCode)$/;
+async function viaWallet(id, method, params) {
+  let w = null;
+  try { w = S.wallet || providers[0]?.provider || window.ethereum; } catch {} // providers is declared further down
+  if (!w || !WALLET_READS.test(method)) throw new Error("no wallet");
+  if ((await w.request({method: "eth_chainId"})) !== "0x" + id.toString(16)) throw new Error("wallet on another chain");
+  return w.request({method, params});
 }
 async function post(url, method, params) {
   const r = await fetch(url, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({jsonrpc: "2.0", id: 1, method, params}), signal: AbortSignal.timeout(15000)});
