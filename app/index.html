@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xsh3FgGXbbPXhcwvLBKTgYAk3wCFWTwhVSLLtKbw2Og='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k6kvVrADwcz+vbBFOPWnxLD855tLw+e56+GVbelE1ns='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -123,6 +123,25 @@ body.open .scrim{display:block}body.open .panel{transform:none}
 .share{position:absolute;left:10px;top:10px;z-index:1;width:38px;height:38px;border-radius:50%;border:.5px solid rgba(255,255,255,.45);background:rgba(18,28,42,.42);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .15s,transform .15s}
 .share:hover{background:rgba(18,28,42,.6);transform:scale(1.05)}.share.done{background:rgba(31,157,85,.85)}.share svg{width:16px;height:16px}
 @media(prefers-reduced-motion:reduce){.share{transition:none}}
+.plus{width:36px;height:36px;padding:0;border-radius:10px;border:.5px solid rgba(20,60,110,.14);background:rgba(239,246,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 1.5px rgba(20,40,80,.06),0 2px 8px -4px rgba(20,40,80,.1);color:#1f5fa6;display:grid;place-items:center;cursor:pointer;transition:transform .15s}.plus:hover{transform:scale(1.05)}.plus svg{width:15px;height:15px}
+:root[data-theme=xmas] .plus,:root[data-theme=poidh] .plus{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(150,205,255,.06));border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -6px rgba(0,0,0,.5);color:#eaf5ff}
+.panel.lp{display:flex;flex-direction:column;padding:0}.panel.lp>.x{position:absolute;top:14px;right:14px;margin:0}
+.lp .top{padding:22px 22px 12px}.lp h2{font:500 20px var(--mono);margin:0;letter-spacing:-.01em}.lp .cnt{font:12px var(--sans);color:var(--mute);margin-top:3px;min-height:1.3em}
+.lp .find{display:flex;gap:8px;margin-top:18px}.lp .q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:var(--tint);color:var(--mute)}.lp .q svg{width:14px;height:14px;flex:none}.lp .q input{flex:1;min-width:0;border:0;background:none;outline:none;font:13px var(--sans);color:var(--fg);padding:0}
+.lp .nets button{padding:0;width:30px;height:30px;justify-content:center}.lp .nets button:first-child{width:auto;padding:0 9px}.lp .nets svg{width:15px;height:15px}
+.lp .gridw{flex:none;height:calc((min(440px,100vw) - 74px) * .75 + 46px);overflow:auto;padding:6px 22px 22px;-webkit-mask:linear-gradient(transparent,#000 8px,#000 calc(100% - 24px),transparent);mask:linear-gradient(transparent,#000 8px,#000 calc(100% - 24px),transparent)}
+.lp .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.lp .g .empty{grid-column:1/-1;padding:30px 0}
+.lp .tile{position:relative;padding:0;border:0;background:none;border-radius:10px;cursor:pointer;aspect-ratio:1}.lp .tile .ph{width:100%;height:100%;border-radius:10px;font-size:8.5px;line-height:1.2;padding:3px;box-sizing:border-box}.lp .tile .ph:has(img){padding:0}.lp .tile .ph img{border-radius:10px}
+.lp .tile em{display:none;position:absolute;left:5px;bottom:5px;font:500 10px var(--mono);font-style:normal;color:#fff;padding:1px 5px;border-radius:5px;background:rgba(18,28,42,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lp .tile.on em{display:block}.lp .tile.on::after{content:"";position:absolute;inset:-3px;border-radius:13px;box-shadow:0 0 0 2px var(--fg)}
+.lp .tile.on::before{content:"✓";position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--fg);color:var(--bg);font:600 11px/18px var(--sans);text-align:center;z-index:1}
+.lp .dock{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 22px 24px}.lp .dock>*{flex:none;margin:0}.lp .dock .hint{text-align:center;font:13px var(--sans);color:var(--mute)}
+.lp .qrow{display:flex;align-items:center;gap:12px}.lp .qrow .ph{width:48px;height:48px;border-radius:10px;flex:none}.lp .qrow .nm{flex:1;min-width:0}.lp .qrow b{display:block;font:500 13px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lp .qrow small{font:11.5px var(--sans);color:var(--mute)}
+.lp .px{flex:none;display:flex;align-items:center;width:132px;height:52px;padding:0 16px;border-radius:13px;background:var(--tint);cursor:text}.lp .px i{font:300 24px/1 var(--sans);font-style:normal;color:var(--mute);padding-right:8px}.lp .px input{flex:1;min-width:0;width:100%;border:0;background:none;outline:none;padding:0;text-align:right;font:500 24px/1 var(--mono);letter-spacing:-.02em;color:var(--fg)}.lp .px:focus-within{box-shadow:0 0 0 2px var(--strong)}
+.lp .you{min-height:18px}.lp .you .split>summary{display:flex;justify-content:flex-end;align-items:center;gap:4px}.lp .you .split b{font:500 12px var(--mono);color:var(--fg)}.lp .you .note{text-align:right;margin:0}
+.lp .go{width:100%;height:48px;border:0;border-radius:13px;background:var(--fg);color:var(--bg);font:500 15px var(--sans);cursor:pointer;transition:opacity .15s}.lp .go:disabled{opacity:.35;cursor:default}
+.lp .qst{text-align:center;font:12px var(--sans);color:var(--mute);min-height:1.3em}.lp .qst.err{color:var(--acc-ink)}
+@media(max-width:640px){.lp .gridw{height:calc((100vw - 74px) * .5 + 36px)}}
 .linkish{border:0;background:none;color:var(--chip-ink);padding:0;text-decoration:underline;font-size:13px}.facts span:last-child{font-family:var(--mono);text-align:right;word-break:break-all}
 .buybox{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}.buybox>.note{flex-basis:100%;margin:0}
 .buybox b{font:500 22px var(--mono);display:block}.buybox small{color:var(--mute);font:12px var(--mono)}
@@ -234,6 +253,7 @@ const TOPIC = {list: "0x723f73331eaee88eec7fc68ef60ab6ed15e4b90d0472b55eb92fa439
 // ---------- state ----------
 const S = {stats: {}, tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
 const newest = (a, b) => b.listedAt - a.listedAt || b.chain - a.chain || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+let ql = null; // refreshes the open quick list panel, if any
 const SORTS = [["newest", newest], ["price low", (a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : newest(a, b))], ["price high", (a, b) => (a.price > b.price ? -1 : a.price < b.price ? 1 : newest(a, b))],
   ["bounty size", (a, b) => { const x = a.amount || 0n, y = b.amount || 0n; return x > y ? -1 : x < y ? 1 : newest(a, b); }]]; // biggest original bounty first
 
@@ -747,6 +767,7 @@ function draw(content = true) {
   $("owedChip").hidden = !owed;
   $("owedChip").replaceChildren(xi(owed), h("span", {class: "wide"}, " to withdraw"));
   pill();
+  if (ql && document.body.classList.contains("open")) ql(); // the quick list panel follows the wallet scan
   if (!content) return;
   const was = document.activeElement, sel = was?.matches("input") && [was.selectionStart, was.selectionEnd];
   $("view").replaceChildren(S.tab === "browse" ? browse() : S.tab === "seller" ? sellerView() : yours());
@@ -794,7 +815,8 @@ function browse() {
       seg(["all", 42161, 8453, 1], S.net, (v) => (S.net = v), (v) => CHAINS[v].name, "all networks"),
       count,
       h("button", {class: "sort", onclick: (e) => { S.sort = (S.sort + 1) % SORTS.length; e.currentTarget.lastChild.textContent = SORTS[S.sort][0]; render(); }}, "sort ", h("b", {}, SORTS[S.sort][0])),
-      h("div", {class: "seg"}, Object.keys(VIEW_ICON).map((v) => h("button", {class: v === S.view ? "on" : "", title: v, html: VIEW_ICON[v], onclick: select(() => { S.view = v; localStorage.setItem("view", v); }, v)})))),
+      h("div", {class: "seg"}, Object.keys(VIEW_ICON).map((v) => h("button", {class: v === S.view ? "on" : "", title: v, html: VIEW_ICON[v], onclick: select(() => { S.view = v; localStorage.setItem("view", v); }, v)}))),
+      h("button", {class: "plus", title: "list an nft", "aria-label": "list an nft", html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>', onclick: () => quickList()})),
     main);
 }
 
@@ -942,6 +964,7 @@ const copy = (v) => {
 let back; // where focus returns when the panel closes
 const behind = (on) => document.querySelectorAll("header,#view,footer").forEach((el) => (el.inert = on));
 function openPanel(...kids) {
+  $("panel").classList.remove("lp"); ql = null;
   if (!document.body.classList.contains("open")) back = document.activeElement;
   const x = h("button", {class: "x", "aria-label": "close", onclick: closePanel}, "×");
   $("panel").replaceChildren(x, ...kids.flat()); $("panel").inert = false;
@@ -979,6 +1002,19 @@ function parsePrice(s) {
   return wei > 0n && wei < 2n ** 96n ? wei : null;
 }
 
+// Approve if needed, then list; `status` shows the steps. Shared by the yours page and the quick list panel.
+async function listNft(n, wei, status, done) {
+  const market = CHAINS[n.chain].markets[0], me = S.account;
+  const [approved, all] = await multi(n.chain, [[n.collection, call("0x081812fc", n.tokenId)], [n.collection, call("0xe985e9c5", S.account, market)]]);
+  const approve = addr(approved, 0) !== market && word(all, 0) !== 1n;
+  const step = (k) => (s) => (status.textContent = ` · ${k} of ${approve ? 2 : 1}` + (s.includes("tx ") ? " · " + s.slice(s.indexOf("tx ")) : ""));
+  if (S.account !== me) throw new Error("wallet changed; try again");
+  if (approve) await send(n.chain, n.collection, call("0x095ea7b3", market, n.tokenId), 0n, null, null, step(1));
+  if (S.account !== me) throw new Error("wallet changed; try again");
+  await send(n.chain, market, call("0x5e60f358", n.collection, n.tokenId, wei), 0n, TOPIC.list, market, step(approve ? 2 : 1));
+  status.textContent = " · listed";
+  done?.(); changed(n.chain, n);
+}
 function sellParts(n, done) {
   const status = h("span"), terms = h("div", {class: "facts"});
   const input = h("input", {inputmode: "decimal", placeholder: "0.01", "aria-label": "price in eth", autocomplete: "off", oninput: () => {
@@ -990,22 +1026,74 @@ function sellParts(n, done) {
     const wei = parsePrice(input.value);
     if (!wei) return;
     btn.disabled = input.disabled = true; status.className = "";
-    try {
-      const market = CHAINS[n.chain].markets[0], me = S.account;
-      const [approved, all] = await multi(n.chain, [[n.collection, call("0x081812fc", n.tokenId)], [n.collection, call("0xe985e9c5", S.account, market)]]);
-      const approve = addr(approved, 0) !== market && word(all, 0) !== 1n;
-      const step = (k) => (s) => (status.textContent = ` · ${k} of ${approve ? 2 : 1}` + (s.includes("tx ") ? " · " + s.slice(s.indexOf("tx ")) : ""));
-      if (S.account !== me) throw new Error("wallet changed; try again");
-      if (approve) await send(n.chain, n.collection, call("0x095ea7b3", market, n.tokenId), 0n, null, null, step(1));
-      if (S.account !== me) throw new Error("wallet changed; try again");
-      await send(n.chain, market, call("0x5e60f358", n.collection, n.tokenId, wei), 0n, TOPIC.list, market, step(approve ? 2 : 1));
-      status.textContent = " · listed";
-      done?.(); changed(n.chain, n);
-    } catch (e) { status.className = "err"; status.textContent = " · " + decodeError(e); btn.disabled = input.disabled = false; }
+    try { await listNft(n, wei, status, done); }
+    catch (e) { status.className = "err"; status.textContent = " · " + decodeError(e); btn.disabled = input.disabled = false; }
   }}, "list for sale");
   return [h("label", {}, "price in eth"), input, terms, h("div", {class: "buybox"}, h("span", {class: "note line"}, h("span", {}, "held in the market contract until it sells or you cancel"), status), btn)];
 }
 const listForm = (n) => openPanel(media(n.image, n.claim), head(n), ...sellParts(n));
+
+// ---------- quick list: pick one of your unlisted nfts and price it, without leaving browse ----------
+const CHEV = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
+function quickList() {
+  if (!S.account) return chooseWallet(quickList);
+  const Q = {q: "", net: "all", sel: null}, tiles = new Map();
+  const count = h("div", {class: "cnt"}), grid = h("div", {class: "g"}), dock = h("div", {class: "dock"});
+  const search = h("input", {type: "search", placeholder: "search by name or token id", "aria-label": "search your nfts", autocomplete: "off", oninput: () => { Q.q = search.value; fill(); }});
+  const nets = h("div", {class: "seg nets"}, ["all", 42161, 8453, 1].map((v) => h("button", {class: v === "all" ? "on" : "", title: v === "all" ? "all networks" : CHAINS[v].name, html: v === "all" ? "all" : ICON[v], onclick: (e) => {
+    nets.querySelector(".on").classList.remove("on"); e.currentTarget.classList.add("on"); Q.net = v; fill();
+  }})));
+  const tile = (n) => {
+    const k = key(n);
+    if (!tiles.has(k)) tiles.set(k, h("button", {class: "tile", title: n.title || n.claim || "#" + n.tokenId, onclick: () => pick(n)}, media(n.image, n.claim), h("em", {}, "#" + n.tokenId)));
+    return tiles.get(k);
+  };
+  function fill() {
+    const q = Q.q.trim().toLowerCase().replace(/^#/, ""), busy = Object.values(S.scan).includes("checking");
+    const rows = S.mine.filter((n) => (Q.net === "all" || n.chain == Q.net) && (!q || String(n.tokenId) === q || (n.title || n.claim || "").toLowerCase().includes(q))).sort((a, b) => b.chain - a.chain || Number(b.tokenId) - Number(a.tokenId));
+    count.textContent = busy && !S.mine.length ? "looking through your wallet…" : `${S.mine.length} ready to list`;
+    grid.replaceChildren(...(rows.length ? rows.map(tile) : busy && !S.mine.length ? Array.from({length: 8}, () => h("div", {class: "tile ph sk"}))
+      : [h("p", {class: "empty"}, S.mine.length ? "nothing matches" : "no unlisted poidh nfts in this wallet")]));
+    grid.querySelectorAll(".tile.on").forEach((t) => t.classList.remove("on"));
+    if (Q.sel) tiles.get(key(Q.sel))?.classList.add("on");
+  }
+  function pick(n) {
+    if (dock.dataset.busy) return; // a listing is in flight
+    Q.sel = n; fill();
+    dock.replaceChildren(...(n ? parts(n) : [h("p", {class: "hint"}, "pick one to set its price")]));
+    if (n) soften(dock, 200), dock.querySelector("input").focus({preventScroll: true});
+  }
+  function parts(n) {
+    const status = h("p", {class: "qst"}), you = h("div", {class: "you"});
+    const price = () => { const wei = parsePrice(input.value); return [wei, wei && n.v !== "v3" ? wei * 500n / 10000n : 0n]; };
+    const input = h("input", {inputmode: "decimal", placeholder: "0.01", "aria-label": "price in eth", autocomplete: "off", oninput: () => {
+      const [wei, royalty] = price(), open = you.querySelector("details")?.open;
+      btn.disabled = !wei; status.textContent = ""; status.className = "qst";
+      if (!wei) return you.replaceChildren(input.value.trim() ? h("p", {class: "note err"}, "enter a price in eth, like 0.05") : "");
+      const d = split(wei, royalty, true);
+      d.firstChild.innerHTML = `you get <b>${xi(wei - royalty)}</b> ${CHEV}`; d.open = !!open;
+      you.replaceChildren(d);
+    }, onkeydown: (e) => e.key === "Enter" && !btn.disabled && btn.click()});
+    const btn = h("button", {class: "go", disabled: true, onclick: async () => {
+      const [wei] = price();
+      if (!wei) return;
+      btn.disabled = input.disabled = true; dock.dataset.busy = 1; status.className = "qst";
+      const st = {set textContent(v) { status.textContent = v.replace(/^ · /, ""); }};
+      try { await listNft(n, wei, st); btn.textContent = "listed"; status.textContent = "it is on the market now"; }
+      catch (e) { status.className = "qst err"; status.textContent = decodeError(e); btn.disabled = input.disabled = false; }
+      finally { delete dock.dataset.busy; }
+    }}, "list for sale");
+    return [h("div", {class: "qrow"}, media(n.image, n.claim), h("div", {class: "nm"}, h("b", {}, n.title || n.claim || "#" + n.tokenId), h("small", {}, CHAINS[n.chain].name + " · #" + n.tokenId)),
+      h("label", {class: "px"}, h("i", {}, "Ξ"), input)), you, btn, status];
+  }
+  openPanel(h("div", {class: "top"}, h("h2", {}, "list an nft"), count,
+    h("div", {class: "find"}, h("label", {class: "q", html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>'}, search), nets)),
+    h("div", {class: "gridw"}, grid), dock);
+  $("panel").classList.add("lp");
+  ql = fill;
+  pick(null);
+  if (!Object.keys(S.scan).length) refreshMine();
+}
 
 function yours() {
   if (!S.account) return h("main", {}, h("div", {class: "yhead"}, h("h1", {}, "yours")),
