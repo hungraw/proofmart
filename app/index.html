@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1O8eu/Bo831kFXUfZZfiGKH3xxdbCVolG/zgNrYXBLE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RnoPqkMtEy+lD8OvA+40Z3p5iMikXV39zpt/J10j8zE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
+<link rel="preconnect" href="https://arb1.arbitrum.io" crossorigin>
+<link rel="preconnect" href="https://mainnet.base.org" crossorigin>
+<link rel="preconnect" href="https://eth.drpc.org" crossorigin>
 <title>proofmart</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M3%207.5h4.5l4%2014h13%22%20stroke%3D%22%236ba8e5%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2010h18l-2.3%208.8c-.2.7-.8%201.2-1.6%201.2H12c-.7%200-1.3-.5-1.5-1.2z%22%20fill%3D%22%23e84c4c%22%20stroke%3D%22%236ba8e5%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2225.5%22%20r%3D%222.2%22%20fill%3D%22%23182c44%22%20stroke%3D%22%236ba8e5%22%20stroke-width%3D%221.3%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2225.5%22%20r%3D%222.2%22%20fill%3D%22%23182c44%22%20stroke%3D%22%236ba8e5%22%20stroke-width%3D%221.3%22/%3E%3Cpolygon%20points%3D%2230.5,7.2%2027.8,9%2029.6,11.6%2026.6,10.5%2025.6,13.7%2024.6,10.6%2021.5,11.8%2023.3,9.1%2020.4,7.5%2023.7,7.1%2023.1,3.9%2025.4,6.2%2027.6,3.8%2027.3,7%22%20fill%3D%22%23f59e0b%22/%3E%3Cpolygon%20points%3D%2228.4,7.8%2026.8,8.8%2027.9,10.3%2026.1,9.7%2025.6,11.5%2025,9.7%2023.2,10.4%2024.2,8.8%2022.6,7.9%2024.5,7.7%2024.1,5.8%2025.5,7.2%2026.7,5.8%2026.5,7.7%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <style>
@@ -215,6 +218,7 @@ const ICON = { // poidh.xyz's own network icons (MIT)
 const VIEW_ICON = {
   grid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>',
   list: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 4h12M2 8h12M2 12h12"/></svg>',};
+const THUMB = "?img-width=480&img-format=webp&img-quality=70"; // Pinata resizes on the fly: ~37 KB instead of ~770 KB
 const GATEWAYS = ["https://beige-impossible-dragon-883.mypinata.cloud/ipfs/", "https://ipfs.io/ipfs/", "https://dweb.link/ipfs/"];
 const MULTICALL = "0xca11bde05977b3631167028862be2a173976ca11";
 // v2 copy token ids from remint/{arbitrum,base}.json, sorted, one byte per gap (base64). Ownership is still checked on chain.
@@ -269,7 +273,7 @@ function str(d, at) { // string whose head word is at byte offset `at`
 const own = (id) => (localStorage.getItem("rpc" + id) || "").split(/\s+/).filter((u) => /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/.test(u));
 const rpcList = (id) => own(id).concat(CHAINS[id].rpcs);
 const checked = new Map(); // own url -> its chain id answer, asked once
-const HEDGE = 2500;
+const HEDGE = 500;
 // Asks the nodes in order and takes the first answer. A node that fails passes to the next at once; one that is
 // slow gets company after HEDGE ms, so a hung node costs seconds instead of the full timeout.
 function rpc(id, method, params, urls = rpcList(id)) {
@@ -443,6 +447,10 @@ async function plainChain(id) {
 }
 
 let loads = 0;
+// Last listings seen, drawn at once on the next visit and swapped per chain as fresh reads land.
+const SNAP = "snap:v1";
+try { const v = JSON.parse(localStorage.getItem(SNAP), (k, x) => (x && typeof x === "object" && "$b" in x ? BigInt(x.$b) : x)); if (Array.isArray(v)) S.items = v; } catch {}
+const snap = () => { try { localStorage.setItem(SNAP, JSON.stringify(S.items, (k, x) => (k === "card" ? undefined : typeof x === "bigint" ? {$b: String(x)} : x))); } catch {} };
 async function loadAll() {
   const run = ++loads;
   S.loaded = 0; S.failed = [];
@@ -452,8 +460,9 @@ async function loadAll() {
     try { rows = await loadChain(+id); } catch {}
     if (run !== loads) return; // a newer load started
     if (rows) S.items = S.items.filter((i) => i.chain != id).concat(rows); // swap in place, no flicker
-    else S.failed.push(CHAINS[id].name);
+    else { S.items = S.items.filter((i) => i.chain != id); S.failed.push(CHAINS[id].name); } // no stale snapshot rows for a chain we could not read
     S.loaded++; draw();
+    if (S.loaded === 3) snap();
     if (!routed) routed = route();
   }));
 }
@@ -466,7 +475,8 @@ const resolved = new Map();
 function imageOf(uri) {
   const path = ipfs(uri);
   if (!path) return Promise.resolve(uri);
-  if (!resolved.has(path)) resolved.set(path, fetch(GATEWAYS[0] + path, {credentials: "omit", signal: AbortSignal.timeout(20000)})
+  const get = (q) => fetch(GATEWAYS[0] + path + q, {credentials: "omit", signal: AbortSignal.timeout(20000)});
+  if (!resolved.has(path)) resolved.set(path, get(THUMB).then((r) => (r.ok ? r : get(""))) // a card-sized copy, else the original
     .then(async (r) => {
       const type = r.headers.get("content-type") || "";
       if (/json/.test(type)) return String((await r.json()).image || "");
@@ -483,7 +493,7 @@ function media(src = "", alt, full) {
     const path = ipfs(img.url ? src : img);
     if (path) {
       let g = 0;
-      const el = h("img", {alt, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", src: img.url || GATEWAYS[0] + path});
+      const el = h("img", {alt, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", src: (!full && img.url) || GATEWAYS[0] + path});
       el.onerror = () => (++g < GATEWAYS.length ? (el.src = GATEWAYS[g] + path) : (box.classList.remove("sk"), el.replaceWith("no image")));
       box.replaceChildren(el);
       if (!el.complete) { box.classList.add("sk"); el.onload = () => { box.classList.remove("sk"); soften(el, 360); }; }
