@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HnUB1SiVJN75x48oVncgZ1xZM+nzsEvj9ABwPNkFFtg='; style-src 'sha256-6/YxM1WTaD50ZBiK07LOamO8qj/eyaZMYQtZ8hhKJTM='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1O8eu/Bo831kFXUfZZfiGKH3xxdbCVolG/zgNrYXBLE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -27,10 +27,10 @@ header{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:
 .logo{font:500 15px var(--mono);color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative}.logo svg{width:20px;height:20px}.logo b{color:#2e83db;font-weight:700}:root[data-theme=poidh] .logo b,:root[data-theme=xmas] .logo b{color:#e84c4c}
 .logo .hat{display:none;position:absolute;left:-5px;top:-11px;width:17px;height:17px;transform:rotate(-18deg)}:root[data-theme=xmas] .logo .hat{display:block}
 .pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:30px;border-radius:9px;background:rgba(239,246,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:.5px solid rgba(20,60,110,.12);box-shadow:0 .5px 1.5px rgba(20,40,80,.06),0 2px 8px -4px rgba(20,40,80,.08);font-size:11.5px;color:#8392a6;white-space:nowrap;letter-spacing:.01em}
-.pill>span{position:relative;display:flex;align-items:baseline;gap:6px;padding:0 14px;line-height:28px}.pill>span+span::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:rgba(20,60,110,.16)}.pill b{font:500 12.5px var(--mono);color:#1f5fa6;letter-spacing:-.01em}.pill .sk.l{display:inline-block;width:34px;height:.72em;margin:0;vertical-align:baseline}
+.pill>span{position:relative;display:flex;align-items:baseline;gap:6px;padding:0 14px;line-height:28px}.pill>span+span::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:rgba(20,60,110,.16)}.pill b{font:500 12.5px var(--mono);color:#1f5fa6;letter-spacing:-.01em}.pill .sk.l{display:inline-block;height:.72em;margin:0;vertical-align:baseline}
 :root[data-theme=poidh] .pill,:root[data-theme=xmas] .pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(150,205,255,.06));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -6px rgba(0,0,0,.5);color:rgba(215,235,255,.62)}:root[data-theme=poidh] .pill>span+span::before,:root[data-theme=xmas] .pill>span+span::before{background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}:root[data-theme=poidh] .pill b,:root[data-theme=xmas] .pill b{color:#eaf5ff}
 header{background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
-.card{position:relative}.card .meta{justify-content:flex-end}.card .price{text-align:right}
+.card{position:relative}.card .usd:empty{display:block}.card .usd{min-height:14px}.ghost{cursor:default;pointer-events:none}.ghost .t .sk{margin:.2em 0 .5em}.ghost .price .sk{width:58px;height:11px;margin:3px 0 4px auto}.card .meta{justify-content:flex-end}.card .price{text-align:right}
 .corner{position:absolute;left:-1px;bottom:-1px;width:24px;height:24px;background:var(--c);border-bottom-left-radius:12px;-webkit-mask:radial-gradient(circle at 100% 0,transparent 17px,#000 17.5px);mask:radial-gradient(circle at 100% 0,transparent 17px,#000 17.5px)}.c42161{--c:#7cc3f5}.c8453{--c:#0052ff}.c1{--c:#627eea}
 .usd{display:block;color:var(--mute);font:11px var(--sans);text-align:right}.usd:empty{display:none}.buybox .pay b{display:inline}.buybox .pay .usd{display:inline;font:13px var(--mono);margin-left:8px}
 .facts a{font:13px var(--mono);text-decoration:none}.facts a:hover{text-decoration:underline}
@@ -136,7 +136,7 @@ section h3{font:500 15px var(--mono);margin:30px 0 12px}
 .yhead{display:flex;align-items:center;gap:32px;flex-wrap:wrap;padding:40px 0 24px}
 .owedbar{margin-left:auto;width:min(100%,380px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px}
 .owedbar small{display:block;font-size:12px;padding-bottom:6px}.ohead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px}.ohead b{font:500 15px var(--mono)}
-.orow{display:flex;align-items:center;gap:14px;min-height:38px;font-size:13px;border-top:1px solid var(--line)}.orow>.mono,.orow>.sk{margin-left:auto;white-space:nowrap}.orow .note{margin:0}
+.orow{display:flex;align-items:center;gap:14px;min-height:38px;font-size:13px;border-top:1px solid var(--line)}.orow>.mono,.orow>.sk{margin-left:auto;white-space:nowrap}.orow .note{margin:0}.orow .sk.l{width:64px;margin:0}
 .dotted{border:0;background:none;padding:6px 0;color:var(--acc-ink);font-weight:500;text-decoration:underline dotted;text-underline-offset:4px}.dotted:hover{text-decoration-style:solid}
 .tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag svg{width:14px;height:14px;flex:none}
 .search{position:relative;display:flex;align-items:center;width:240px;margin:0}.search svg{position:absolute;left:11px;width:14px;height:14px;color:var(--mute);pointer-events:none}
@@ -484,8 +484,9 @@ function media(src = "", alt, full) {
     if (path) {
       let g = 0;
       const el = h("img", {alt, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", src: img.url || GATEWAYS[0] + path});
-      el.onerror = () => (++g < GATEWAYS.length ? (el.src = GATEWAYS[g] + path) : el.replaceWith("no image"));
+      el.onerror = () => (++g < GATEWAYS.length ? (el.src = GATEWAYS[g] + path) : (box.classList.remove("sk"), el.replaceWith("no image")));
       box.replaceChildren(el);
+      if (!el.complete) { box.classList.add("sk"); el.onload = () => { box.classList.remove("sk"); soften(el, 360); }; }
     } else if (URL.canParse(img) && /^https:\/\//.test(img)) {
       const host = cut(new URL(img).host, 24);
       box.replaceChildren(!full ? "image on " + host : h("button", {class: "btn", onclick: (e) => { // other hosts only on a tap: they learn the viewer's address
@@ -741,14 +742,19 @@ function browse() {
     pill();
     const items = visible();
     if (S.loaded < 3 && !S.items.length) count.replaceChildren(sk());
-    else count.textContent = (filtered() ? `${items.length} of ` : "") + `${S.items.length} for sale` + (S.failed.length ? ` (could not reach ${S.failed.join(", ")})` : "");
+    else { if (count.querySelector(".sk")) soften(count); count.textContent = (filtered() ? `${items.length} of ` : "") + `${S.items.length} for sale` + (S.failed.length ? ` (could not reach ${S.failed.join(", ")})` : ""); }
     if (!items.length && S.loaded < 3) main.replaceChildren(S.view === "list" ? h("div", {}, [0, 1, 2, 3, 4, 5].map(() => h("div", {class: "row"}, h("div", {class: "ph sk"}), h("div", {}, sk(), sk()))))
-      : h("div", {class: "grid"}, [0, 1, 2, 3, 4, 5, 6, 7].map(() => h("div", {class: "card"}, h("div", {class: "ph sk"}), sk(), sk()))));
+      : h("div", {class: "grid"}, [0, 1, 2, 3, 4, 5, 6, 7].map(() => h("div", {class: "card ghost"}, h("div", {class: "ph sk"}), h("div", {class: "t"}, sk(), sk()),
+        h("div", {class: "meta"}, h("span", {class: "price"}, sk(), h("small", {class: "usd"})))))));
     else if (!items.length) main.replaceChildren(S.items.length && filtered()
       ? h("p", {class: "empty"}, "nothing matches these filters · ", h("button", {class: "linkish", onclick: () => { S.net = "all"; S.q = ""; draw(); }}, "clear filters"))
       : h("p", {class: "empty"}, "nothing listed yet"));
     else if (S.view === "list") main.replaceChildren(listView(items));
-    else main.replaceChildren(h("div", {class: "grid"}, items.map((i) => i.card ||= card(i))));
+    else {
+      const was = main.querySelector(".ghost");
+      main.replaceChildren(h("div", {class: "grid"}, items.map((i) => i.card ||= card(i))));
+      if (was) soften(main.firstChild, 320);
+    }
   }
   render();
   const select = (set, v) => (e) => {
@@ -864,6 +870,7 @@ function lore(i) {
   sum.children[1].replaceWith(h("span", {}, i.amount ? "bounty " + xi(i.amount) : "bounty"));
   sum.children[2].replaceWith(when);
   loreOf(i).then((L) => {
+    soften(when); soften(body, 300);
     when.textContent = L.at ? "claimed " + DAY.format(new Date(L.at * 1000)) : i.date ? "posted " + DAY.format(new Date(Number(i.date) * 1000)) : "";
     const thumb = media(i.image, i.claim);
     body.replaceChildren(
@@ -1092,7 +1099,7 @@ function openSeller(a) {
   Object.assign(S, {tab: "seller", seller: a, sellerTab: "sale", sellerSold: undefined});
   history.replaceState(null, "", "#seller/" + a);
   draw(); scrollTo(0, 0);
-  soldBy(a).then((r) => { if (S.seller !== a) return; S.sellerSold = r; if (S.tab === "seller") draw(); });
+  soldBy(a).then((r) => { if (S.seller !== a) return; S.sellerSold = r; if (S.tab === "seller") { draw(); document.querySelectorAll(".owedbar .orow:nth-last-child(-n+2) .mono,.inv .item,.seg.own b").forEach((el) => soften(el)); } });
 }
 function goBrowse() {
   closePanel(); S.tab = "browse";
@@ -1142,12 +1149,21 @@ function pill() {
   const ids = Object.keys(CHAINS).filter((id) => S.net === "all" || id == S.net), items = S.items.filter((i) => ids.includes(String(i.chain)));
   const known = S.loaded >= 3 || items.length, st = ids.map((id) => S.stats[id]), floor = items.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
   const sales = st.reduce((n, x) => n + (x?.sales || 0), 0), missing = ids.filter((id, j) => st[j] === null).map((id) => CHAINS[id].name);
-  const cell = (v, label, title) => h("span", {title}, h("b", {}, typeof v === "string" ? v : ["\u200b", v]), label); // the empty character gives a skeleton the text's baseline
-  $("pill").replaceChildren(
-    cell(known ? String(items.length) : sk(), "listed"),
-    cell(st.includes(undefined) ? sk() : missing.length === ids.length ? "–" : xi(st.reduce((s, x) => s + (x?.vol || 0n), 0n)), "30d volume",
-      `${sales} sale${sales === 1 ? "" : "s"} in 30 days` + (missing.length ? ` · could not read ${missing.join(", ")}` : "")),
-    cell(!known ? sk() : floor == null ? "–" : xi(floor), "floor"));
+  const el = $("pill"), vals = [
+    [known ? String(items.length) : null, "listed", "", 10],
+    [st.includes(undefined) ? null : missing.length === ids.length ? "–" : xi(st.reduce((s, x) => s + (x?.vol || 0n), 0n)), "30d volume",
+      `${sales} sale${sales === 1 ? "" : "s"} in 30 days` + (missing.length ? ` · could not read ${missing.join(", ")}` : ""), 52],
+    [!known ? null : floor == null ? "–" : xi(floor), "floor", "", 52]];
+  if (el.children.length !== 3) el.replaceChildren(...vals.map(([, label]) => h("span", {}, h("b"), label)));
+  vals.forEach(([v, , title, w], j) => { // only what changed is touched, so redraws never flicker
+    const c = el.children[j], b = c.firstChild, key = v ?? "";
+    c.title = title;
+    if (b.key === key && b.firstChild) return;
+    const was = b.key === "";
+    b.key = key;
+    if (v == null) { const k = sk(); k.style.width = w + "px"; b.replaceChildren("\u200b", k); } // the empty character gives a skeleton the text's baseline
+    else { b.textContent = v; if (was) soften(b); }
+  });
 }
 
 const soldRow = (n) => h("div", {class: "item"}, h("div", {class: "irow"}, media(n.image, n.claim),
@@ -1181,6 +1197,11 @@ function owedBar() {
 }
 
 const sk = () => h("i", {class: "sk l"});
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function soften(el, ms = 240) { // a quiet fade for content that replaces a skeleton; Web Animations so re-inserted nodes do not replay it
+  if (!calm.matches && el?.animate) el.animate([{opacity: 0}, {opacity: 1}], {duration: ms, easing: "cubic-bezier(.2,0,0,1)"});
+  return el;
+}
 const tag = (n) => h("span", {class: "tag", html: ICON[n.chain], title: CHAINS[n.chain].name}, h("span", {class: "mute"}, "#" + n.tokenId));
 const skRow = () => h("div", {class: "item"}, h("div", {class: "irow"}, h("div", {class: "ph sk"}), h("div", {}, sk(), sk())));
 // One row per NFT you hold or have listed; selling opens the price form under the row.
