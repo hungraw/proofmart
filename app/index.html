@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QEM8Olp7yDNkGX7HoYf3kVm8AIAXjjS9BeiNhHgZ35s='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x6d6Rr3AAeFvbUqSQyXqO1WyJVad8DGXZsQDO9xYvBk='; style-src 'sha256-+2Ap7Aw5bZQFRJhgTFaQ2hyEcnDvV1+ta+u6Z9B6qs4='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -30,7 +30,7 @@ header{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:
 .logo{font:500 15px var(--mono);color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative}.logo svg{width:20px;height:20px}.logo b{color:#2e83db;font-weight:700}:root[data-theme=poidh] .logo b,:root[data-theme=xmas] .logo b{color:#e84c4c}
 .logo .hat{display:none;position:absolute;left:-5px;top:-11px;width:17px;height:17px;transform:rotate(-18deg)}:root[data-theme=xmas] .logo .hat{display:block}
 .pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:30px;border-radius:9px;background:rgba(239,246,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:.5px solid rgba(20,60,110,.12);box-shadow:0 .5px 1.5px rgba(20,40,80,.06),0 2px 8px -4px rgba(20,40,80,.08);font-size:11.5px;color:#8392a6;white-space:nowrap;letter-spacing:.01em}
-.pill>span{position:relative;display:flex;align-items:baseline;gap:6px;padding:0 14px;line-height:28px}.pill>span+span::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:rgba(20,60,110,.16)}.pill b{font:500 12.5px var(--mono);color:#1f5fa6;letter-spacing:-.01em}.pill .sk.l{display:inline-block;height:.72em;margin:0;vertical-align:baseline}
+.pill>span{position:relative;display:flex;align-items:baseline;gap:6px;padding:0 14px;line-height:28px}.pill>span+span::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:rgba(20,60,110,.16)}.pill b{font:500 12.5px var(--mono);color:#1f5fa6;letter-spacing:-.01em}.pill b .ago{font-weight:400;opacity:.6}.pill .sk.l{display:inline-block;height:.72em;margin:0;vertical-align:baseline}
 :root[data-theme=poidh] .pill,:root[data-theme=xmas] .pill{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(150,205,255,.06));border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -6px rgba(0,0,0,.5);color:rgba(215,235,255,.62)}:root[data-theme=poidh] .pill>span+span::before,:root[data-theme=xmas] .pill>span+span::before{background:linear-gradient(transparent,rgba(255,255,255,.22),transparent)}:root[data-theme=poidh] .pill b,:root[data-theme=xmas] .pill b{color:#eaf5ff}
 header{background:color-mix(in srgb,var(--bar) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
 .card{position:relative}.card .usd:empty{display:block}.card .usd{min-height:14px}.ghost{cursor:default;pointer-events:none}.ghost .t .sk{margin:.2em 0 .5em}.ghost .price .sk{width:58px;height:11px;margin:3px 0 4px auto}.card .meta{justify-content:flex-end}.card .price{text-align:right}
@@ -251,7 +251,7 @@ const TOPIC = {list: "0x723f73331eaee88eec7fc68ef60ab6ed15e4b90d0472b55eb92fa439
   cancel: "0xc41d93b8bfbf9fd7cf5bfe271fd649ab6a6fec0ea101c23b82a2a28eca2533a9", withdraw: "0xd1c19fbcd4551a5edfb66d43d2e337c04837afda3482b42bdf569a8fccdae5fb"};
 
 // ---------- state ----------
-const S = {stats: {}, tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
+const S = {last: {}, tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
 const newest = (a, b) => b.listedAt - a.listedAt || b.chain - a.chain || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 let ql = null; // refreshes the open quick list panel, if any
 const SORTS = [["newest", newest], ["price low", (a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : newest(a, b))], ["price high", (a, b) => (a.price > b.price ? -1 : a.price < b.price ? 1 : newest(a, b))],
@@ -744,7 +744,7 @@ async function changed(id, nft) {
     const [data, items] = await Promise.all([multi(id, calls), nft && loadChain(id)]);
     if (a !== S.account || run !== loads) return;
     if (nft) {
-      loadStats();
+      loadLast();
       const d = data.pop();
       S.items = S.items.filter((i) => i.chain !== id).concat(items);
       S.mine = S.mine.filter((i) => key(i) !== key(nft));
@@ -1253,27 +1253,49 @@ function sellerView() {
     list);
 }
 
-// ---------- stats pill: listed, 30-day volume and floor, for the network filter in use ----------
-async function loadStats() {
-  setTimeout(() => { let late = false; for (const id in CHAINS) if (S.stats[id] === undefined) { S.stats[id] = null; late = true; } if (late) pill(); }, 12000);
-  await Promise.all(Object.keys(CHAINS).map(async (id) => {
-    try {
-      const c = await scanLogs(+id), since = Date.now() / 1000 - 30 * 86400;
-      let vol = 0n, sales = 0;
-      for (const [k, [at]] of Object.entries(c.sold)) if (at >= since && c.listed[k]) { vol += BigInt(c.listed[k][3]); sales++; }
-      S.stats[id] = {vol, sales};
-    } catch { S.stats[id] = null; }
-    pill();
-  }));
+// ---------- stats pill: listed, last sale and floor, for the network filter in use ----------
+// The last sale is found by reading Sold events backwards from the newest block until one shows up; what was read is
+// cached, so a later visit only reads the blocks since. The price is the buying transaction's value.
+const lastKey = (id) => `last:${id}:${MARKET}`;
+async function lastSale(id) {
+  const ch = CHAINS[id], urls = [...new Set([...ch.logs, ...rpcList(id)])], hex = (n) => "0x" + n.toString(16);
+  let c = {to: ch.from - 1, sale: null};
+  try { c = {...c, ...JSON.parse(localStorage.getItem(lastKey(id)))}; } catch {}
+  const head = Number(await rpc(id, "eth_blockNumber", []));
+  let step = ch.logStep, hi = head, found = null;
+  for (let calls = 0; hi > c.to && !found; calls++) {
+    if (calls >= 30) throw new Error("last sale too far back"); // gives up for this visit; nothing half-read is saved
+    const lo = Math.max(c.to + 1, hi - step + 1);
+    let logs;
+    try { logs = await rpc(id, "eth_getLogs", [{address: MARKET, fromBlock: hex(lo), toBlock: hex(hi), topics: [TOPIC.buy]}], urls); }
+    catch (err) { if (step <= LOG_MIN) throw err; step = Math.max(LOG_MIN, Math.min(step, hi - lo + 1) >> 1); continue; }
+    if (logs.length) found = logs.reduce((a, b) => (Number(b.blockNumber) > Number(a.blockNumber) || (b.blockNumber === a.blockNumber && Number(b.logIndex) > Number(a.logIndex)) ? b : a));
+    hi = lo - 1;
+    step = Math.min(ch.logStep, step * 2);
+  }
+  if (found) {
+    const [tx, at] = await Promise.all([rpc(id, "eth_getTransactionByHash", [found.transactionHash]),
+      found.blockTimestamp || rpc(id, "eth_getBlockByNumber", [found.blockNumber, false]).then((b) => b.timestamp)]);
+    c.sale = {price: BigInt(tx.value).toString(), at: Number(at)};
+  }
+  c.to = head - LOG_REORG; // a sale this recent is read again next time, in case of a reorg
+  try { localStorage.setItem(lastKey(id), JSON.stringify(c)); } catch {}
+  return c.sale && {price: BigInt(c.sale.price), at: c.sale.at};
 }
+function loadLast() {
+  for (const id of Object.keys(CHAINS)) lastSale(+id).then((x) => (S.last[id] = x), () => (S.last[id] ??= false)).then(pill);
+  setTimeout(() => { let late = false; for (const id in CHAINS) if (S.last[id] === undefined) { S.last[id] = false; late = true; } if (late) pill(); }, 12000); // never a skeleton for long
+}
+const ago = (t) => { const s = Date.now() / 1000 - t; return s < 3600 ? Math.max(1, Math.round(s / 60)) + "m ago" : s < 86400 ? Math.round(s / 3600) + "h ago" : s < 86400 * 60 ? Math.round(s / 86400) + "d ago" : Math.round(s / 86400 / 30) + "mo ago"; };
 function pill() {
   const ids = Object.keys(CHAINS).filter((id) => S.net === "all" || id == S.net), items = S.items.filter((i) => ids.includes(String(i.chain)));
-  const known = S.loaded >= 3 || items.length, st = ids.map((id) => S.stats[id]), floor = items.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
-  const sales = st.reduce((n, x) => n + (x?.sales || 0), 0), missing = ids.filter((id, j) => st[j] === null).map((id) => CHAINS[id].name);
+  const known = S.loaded >= 3 || items.length, floor = items.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
+  const ls = ids.map((id) => [id, S.last[id]]), last = ls.filter(([, x]) => x).reduce((m, [id, x]) => (!m || x.at > m.at ? {...x, id} : m), null);
+  const missing = ls.filter(([, x]) => x === false).map(([id]) => CHAINS[id].name), waiting = !last && ls.some(([, x]) => x === undefined);
   const el = $("pill"), vals = [
     [known ? String(items.length) : null, "listed", "", 10],
-    [st.includes(undefined) ? null : missing.length === ids.length ? "–" : xi(st.reduce((s, x) => s + (x?.vol || 0n), 0n)), "30d volume",
-      `${sales} sale${sales === 1 ? "" : "s"} in 30 days` + (missing.length ? ` · could not read ${missing.join(", ")}` : ""), 52],
+    [waiting ? null : last ? xi(last.price) + "\u2009·\u2009" + ago(last.at) : "–", "last sale",
+      (last ? `on ${CHAINS[last.id].name}, ${DAY.format(new Date(last.at * 1000))}` : "no sales yet") + (missing.length ? ` · could not read ${missing.join(", ")}` : ""), 88],
     [!known ? null : floor == null ? "–" : xi(floor), "floor", "", 52]];
   if (el.children.length !== 3) el.replaceChildren(...vals.map(([, label]) => h("span", {}, h("b"), label)));
   vals.forEach(([v, , title, w], j) => { // only what changed is touched, so redraws never flicker
@@ -1283,7 +1305,7 @@ function pill() {
     const was = b.key === "";
     b.key = key;
     if (v == null) { const k = sk(); k.style.width = w + "px"; b.replaceChildren("\u200b", k); } // the empty character gives a skeleton the text's baseline
-    else { b.textContent = v; if (was) soften(b); }
+    else { const [x, when] = v.split("\u2009·\u2009"); b.replaceChildren(x, ...(when ? [h("span", {class: "ago"}, "\u2009·\u2009" + when)] : [])); if (was) soften(b); }
   });
 }
 
@@ -1400,7 +1422,7 @@ $("rpcBtn").onclick = rpcSettings;
 $("scrim").onclick = closePanel;
 addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const z = document.querySelector(".zoom"); z ? z.remove() : closePanel(); });
 loadAll();
-loadStats();
+loadLast();
 loadUsd();
 </script>
 </body>
