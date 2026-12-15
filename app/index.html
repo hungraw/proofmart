@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DE5BwpRImkTRoLDD+AqIc1rN0slPf9LTFfJb9mqwEcE='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jNqX8KdJCwEnFZRcYAP8UHXWBCGG/L89oWpN9AJ0Q4g='; style-src 'sha256-Z2Pmo0VPKGSdDSMJexcyzB7MiDlccXYqkXBq3tA/I4w='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -789,7 +789,7 @@ function browse() {
   return h("div", {},
     h("div", {class: "bar"},
       h("label", {class: "search", html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>'},
-        h("input", {type: "search", value: S.q, placeholder: hint ? `try "${hint}" or a token id` : "search bounties, token id, seller", "aria-label": "search bounties", oninput: (e) => { S.q = e.target.value; render(); }})),
+        h("input", {type: "search", value: S.q, placeholder: hint ? `try "${hint}" or a token id` : "search bounties, sellers", "aria-label": "search bounties", oninput: (e) => { S.q = e.target.value; render(); }})),
       seg(["all", 42161, 8453, 1], S.net, (v) => (S.net = v), (v) => CHAINS[v].name, "all networks"),
       count,
       h("button", {class: "sort", onclick: (e) => { S.sort = (S.sort + 1) % 3; e.currentTarget.lastChild.textContent = SORTS[S.sort][0]; render(); }}, "sort ", h("b", {}, SORTS[S.sort][0])),
@@ -972,7 +972,7 @@ addEventListener("hashchange", () => route());
 
 // Strict price: digits with at most 18 decimals, to exact wei.
 function parsePrice(s) {
-  const m = /^(0|[1-9]\d*)?(?:\.(\d{1,18}))?$/.exec(s.trim()); // ".01" is fine
+  const m = /^(0|[1-9]\d*)?(?:\.(\d{1,18}))?$/.exec(s.trim().replace(",", ".")); // ".01" is fine; "0,01" too, as phones in comma locales type it
   if (!m || !(m[1] || m[2])) return null;
   const wei = BigInt(m[1] || 0) * 10n ** 18n + BigInt((m[2] || "").padEnd(18, "0"));
   return wei > 0n && wei < 2n ** 96n ? wei : null;
