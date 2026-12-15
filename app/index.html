@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0/DY0m364VdinsaO0X2DUdDrM5mQDhgalNf7SThRy8='; style-src 'sha256-2f/Pt43+dtpnqZvcQXTEtyQNIFp6OXOSMQgfEDj5RbY='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3mQVJtuKvU6rakLpUhGrke7Puj88JZJJV0PHSRwCu8s='; style-src 'sha256-jFAC0oECZYcI/IhPSqkICLkLjbiM6SPU+Tey4sfCu9M='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -15,6 +15,8 @@
 *{box-sizing:border-box;margin:0}
 :root[data-theme=poidh]{color-scheme:dark;--bg:#0d1b2e;--bar:#132b47;--fg:#fff;--mute:rgba(255,255,255,.62);--line:rgba(255,255,255,.12);--strong:rgba(255,255,255,.24);--tint:rgba(255,255,255,.08);--card:#1a3a5c;--acc:#f45b5b;--acc-tint:rgba(244,91,91,.18);--acc-ink:#f45b5b;--chip:rgba(31,111,178,.4);--chip-ink:#8ccaff;--soft:rgba(255,255,255,.06);--soft-line:rgba(255,255,255,.1);--ok:rgba(6,214,160,.16);--ok-ink:#06d6a0}
 :root[data-theme=poidh] body{background:linear-gradient(#0d1b2e,#1a3a5c,#15304f,#0d1b2e) fixed}
+:root[data-theme=xmas]{color-scheme:dark;--bg:#0f2a1d;--bar:#11301f;--fg:#f7faf8;--mute:rgba(247,250,248,.62);--line:rgba(255,255,255,.12);--strong:rgba(255,255,255,.24);--tint:rgba(255,255,255,.08);--card:#17402b;--acc:#d8393a;--acc-tint:rgba(216,57,58,.2);--acc-ink:#e2474a;--chip:rgba(245,201,92,.16);--chip-ink:#f5c95c;--soft:rgba(255,255,255,.05);--soft-line:rgba(255,255,255,.1);--ok:rgba(6,214,160,.16);--ok-ink:#06d6a0}
+:root[data-theme=xmas] body{background:linear-gradient(#0f2a1d,#143a27,#0f2a1d) fixed}
 :root{--bg:#f3f6fa;--bar:#fff;--fg:#14243a;--mute:#5d6e84;--line:#e1e8f0;--strong:#cfd9e5;--tint:#e9eff6;--card:#fff;--acc:#e06666;--acc-tint:#fde9e9;--acc-ink:#c04646;--chip:#e7f0fb;--chip-ink:#2f6db5;--soft:rgba(255,255,255,.55);--soft-line:rgba(207,217,229,.55);--ok:#e1f3e7;--ok-ink:#1f7546;--sans:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -22,7 +24,15 @@ button:disabled{opacity:.5;cursor:default}.btn{white-space:nowrap}.line{display:
 [hidden]{display:none!important}
 a{color:var(--chip-ink)}
 header{display:flex;align-items:center;gap:20px;padding:16px 40px;border-bottom:1px solid var(--line);background:var(--bar);position:sticky;top:0;z-index:2}
-.logo{font:500 15px var(--mono);color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.logo svg{width:20px;height:20px}.logo b{color:#2e83db;font-weight:700}:root[data-theme=poidh] .logo b{color:#e84c4c}
+.logo{font:500 15px var(--mono);color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;position:relative}.logo svg{width:20px;height:20px}.logo b{color:#2e83db;font-weight:700}:root[data-theme=poidh] .logo b,:root[data-theme=xmas] .logo b{color:#e84c4c}
+.logo .hat{display:none;position:absolute;left:-5px;top:-11px;width:17px;height:17px;transform:rotate(-18deg)}:root[data-theme=xmas] .logo .hat{display:block}
+.pill{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;height:30px;border-radius:999px;background:linear-gradient(#f5faff,#e5f1fe);border:1px solid #cde2fa;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(46,131,219,.1);font-size:12px;color:#5b88b8;white-space:nowrap}
+.pill>span{display:flex;align-items:baseline;gap:6px;padding:0 15px;line-height:28px}.pill>span+span{border-left:1px solid #cde2fa}.pill b{font:500 12.5px var(--mono);color:#1b63ad}.pill .sk{display:inline-block;width:34px;height:.75em;margin:0}
+:root[data-theme=poidh] .pill,:root[data-theme=xmas] .pill{background:rgba(120,190,255,.12);border-color:rgba(150,205,255,.28);box-shadow:none;color:rgba(205,230,255,.7)}:root[data-theme=poidh] .pill>span+span,:root[data-theme=xmas] .pill>span+span{border-color:rgba(150,205,255,.28)}:root[data-theme=poidh] .pill b,:root[data-theme=xmas] .pill b{color:#cfe8ff}
+@media(max-width:1060px){header{flex-wrap:wrap}.pill{position:static;transform:none;order:9;margin:0 auto}}
+:root[data-theme=xmas] header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:12px;pointer-events:none;background:radial-gradient(circle at 6px 7px,#ff4d4d 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 24px 7px,#3ddc84 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 42px 7px,#ffd24d 3px,transparent 3.6px) 0 0/72px 12px repeat-x,radial-gradient(circle at 60px 7px,#5cb8ff 3px,transparent 3.6px) 0 0/72px 12px repeat-x,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 2px/100% 1px no-repeat;animation:chase 2.4s steps(4) infinite}@keyframes chase{to{background-position:72px 0,72px 0,72px 0,72px 0,0 2px}}
+:root[data-theme=xmas] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 140px 90px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 230px 170px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 220px,#fff 50%,transparent 51%);background-size:260px 260px,260px 260px,260px 260px,260px 260px;animation:snow 22s linear infinite}@keyframes snow{to{background-position:40px 260px,-30px 260px,20px 260px,-10px 260px}}
+@media(prefers-reduced-motion:reduce){:root[data-theme=xmas] header::after,:root[data-theme=xmas] body::before{animation:none}}
 nav{display:flex;gap:4px}
 nav button{border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:8px}
 nav button.on{color:var(--fg);background:var(--tint)}
@@ -90,6 +100,7 @@ body.open .scrim{display:block}body.open .panel{transform:none}
 .facts span:first-child{color:var(--mute)}
 .copy{border:0;background:none;font:13px var(--mono);padding:2px 6px;margin:-2px -6px;border-radius:6px;cursor:copy;transition:background .15s}.copy:hover{background:var(--tint)}
 .copy.done{color:var(--chip-ink)}
+.share{border:0;background:none;padding:0;color:inherit;display:inline-flex;align-items:center;gap:4px;font:13px var(--mono)}.share:hover{color:var(--chip-ink)}.share span{display:none}.share.done{color:var(--chip-ink)}.share.done span{display:inline}.dh .share svg{width:.75em;height:.75em}
 .linkish{border:0;background:none;color:var(--chip-ink);padding:0;text-decoration:underline;font-size:13px}.facts span:last-child{font-family:var(--mono);text-align:right;word-break:break-all}
 .buybox{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}.buybox>.note{flex-basis:100%;margin:0}
 .buybox b{font:500 22px var(--mono);display:block}.buybox small{color:var(--mute);font:12px var(--mono)}
@@ -138,8 +149,9 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bar);pa
 </head>
 <body>
 <header>
- <a class="logo" id="logo" href="./" aria-label="proofmart"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7.5h4.5l4 14h13" stroke="#6ba8e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10h18l-2.3 8.8c-.2.7-.8 1.2-1.6 1.2H12c-.7 0-1.3-.5-1.5-1.2z" fill="#e84c4c" stroke="#6ba8e5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="25.5" r="2.2" fill="#182c44" stroke="#6ba8e5" stroke-width="1.3"/><circle cx="23" cy="25.5" r="2.2" fill="#182c44" stroke="#6ba8e5" stroke-width="1.3"/><polygon points="30.5,7.2 27.8,9 29.6,11.6 26.6,10.5 25.6,13.7 24.6,10.6 21.5,11.8 23.3,9.1 20.4,7.5 23.7,7.1 23.1,3.9 25.4,6.2 27.6,3.8 27.3,7" fill="#f59e0b"/><polygon points="28.4,7.8 26.8,8.8 27.9,10.3 26.1,9.7 25.6,11.5 25,9.7 23.2,10.4 24.2,8.8 22.6,7.9 24.5,7.7 24.1,5.8 25.5,7.2 26.7,5.8 26.5,7.7" fill="#fff"/></svg><span><b>proof</b>mart</span></a>
+ <a class="logo" id="logo" href="./" aria-label="proofmart"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7.5h4.5l4 14h13" stroke="#6ba8e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10h18l-2.3 8.8c-.2.7-.8 1.2-1.6 1.2H12c-.7 0-1.3-.5-1.5-1.2z" fill="#e84c4c" stroke="#6ba8e5" stroke-width="1.5" stroke-linejoin="round"/><circle cx="13" cy="25.5" r="2.2" fill="#182c44" stroke="#6ba8e5" stroke-width="1.3"/><circle cx="23" cy="25.5" r="2.2" fill="#182c44" stroke="#6ba8e5" stroke-width="1.3"/><polygon points="30.5,7.2 27.8,9 29.6,11.6 26.6,10.5 25.6,13.7 24.6,10.6 21.5,11.8 23.3,9.1 20.4,7.5 23.7,7.1 23.1,3.9 25.4,6.2 27.6,3.8 27.3,7" fill="#f59e0b"/><polygon points="28.4,7.8 26.8,8.8 27.9,10.3 26.1,9.7 25.6,11.5 25,9.7 23.2,10.4 24.2,8.8 22.6,7.9 24.5,7.7 24.1,5.8 25.5,7.2 26.7,5.8 26.5,7.7" fill="#fff"/></svg><svg class="hat" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5C5 9 9 3.5 14 3c2 .2 3 2 3.2 4.5L16 15.5z" fill="#d8393a"/><rect x="1.5" y="14" width="16" height="4" rx="2" fill="#fff"/><circle cx="17.3" cy="7.6" r="2.2" fill="#fff"/></svg><span><b>proof</b>mart</span></a>
  <nav><button data-tab="browse" class="on">browse</button><button data-tab="yours">yours</button></nav>
+ <div class="pill" id="pill" aria-label="market stats"></div>
  <div class="right"><button class="owed" id="owedChip" hidden></button><button class="btn ico" id="themeBtn" aria-label="switch theme" title="switch theme"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button><button class="btn mono" id="walletBtn">connect</button></div>
 </header>
 <div id="view"></div>
@@ -148,22 +160,28 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bar);pa
 <aside class="panel" id="panel" inert></aside>
 <script>
 "use strict";
+const today = new Date(), season = today.getMonth() === 11 ? today.getFullYear() : today.getMonth() === 0 && today.getDate() <= 6 ? today.getFullYear() - 1 : 0;
+const THEMES = season ? ["xmas", "light", "poidh"] : ["light", "poidh"]; // christmas: 1 Dec to 6 Jan
 const theme = (t) => { document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); };
-theme(localStorage.getItem("theme") === "poidh" ? "poidh" : "light");
-document.getElementById("themeBtn").onclick = () => theme(document.documentElement.dataset.theme === "poidh" ? "light" : "poidh");
+const saved = localStorage.getItem("theme");
+theme(season && localStorage.getItem("xmas") !== String(season) ? "xmas" : THEMES.includes(saved) ? saved : "light");
+document.getElementById("themeBtn").onclick = () => {
+  if (season) localStorage.setItem("xmas", season); // a pick this season sticks
+  theme(THEMES[(THEMES.indexOf(document.documentElement.dataset.theme) + 1) % THEMES.length]);
+};
 // ---------- config ----------
 const MARKET = "0x982fdb7ff3d14a9196f1db143ae505715e1f9c61";
 // sha-256 of each market's runtime code; nothing is signed against a market whose code differs
 const CODE = {42161: "ffc0791f6d80e23d310da50626ca1a62b632575fd88030894a0de6ebb7f57f74", 8453: "cec00a6390295a3b7c0720136289d4ecd027cdd958c46861867b862fff5db2b4", 1: "c29ade8b5dfde0c31e2aff0abdb238e045313be7d60d6aadfdfbfc568f7403dd"};
 const CHAINS = {
-  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675,
+  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675, logs: ["https://arbitrum.gateway.tenderly.co"], logStep: 10000000,
     cols: {"0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940": {v: "v1", core: "0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940", page: null},
            "0xb6d8bb6a1af532059fef73ca7deca20dc2b501b2": {v: "v2", core: "0x0aa50ce0d724cc28f8f7af4630c32377b4d5c27d", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 180}}},
-  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base.drpc.org", "https://base-rpc.publicnode.com"], markets: [MARKET], from: 69796342,
+  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base.drpc.org", "https://base-rpc.publicnode.com"], markets: [MARKET], from: 69796342, logs: ["https://base-rpc.publicnode.com"], logStep: 50000,
     cols: {"0x28ca8a9686296cbc0848a4ae0c020e28d9bc8da2": {v: "v2", core: "0xb502c5856f7244dccdd0264a541cc25675353d39", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 986}}},
-  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069,
+  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069, logs: ["https://mainnet.gateway.tenderly.co"], logStep: 1000000,
     cols: {"0x9c5f45d5e1382e4058d334d93c6c01442012a4d9": {v: "v3", core: "0xe731dfadbff20542e10d09d26fc71445c70d4232", page: 0}}},
 };
 // runtime code of contracts/src/ListingsReader.sol (forge inspect ListingsReader deployedBytecode --optimize), never deployed:
@@ -191,8 +209,9 @@ const TOPIC = {list: "0x723f73331eaee88eec7fc68ef60ab6ed15e4b90d0472b55eb92fa439
   cancel: "0xc41d93b8bfbf9fd7cf5bfe271fd649ab6a6fec0ea101c23b82a2a28eca2533a9", withdraw: "0xd1c19fbcd4551a5edfb66d43d2e337c04837afda3482b42bdf569a8fccdae5fb"};
 
 // ---------- state ----------
-const S = {tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
-const SORTS = [["newest", (a, b) => b.listedAt - a.listedAt || b.chain - a.chain || (a.id < b.id ? -1 : 1)], ["price low", (a, b) => (a.price < b.price ? -1 : 1)], ["price high", (a, b) => (a.price > b.price ? -1 : 1)]];
+const S = {stats: {}, tab: "browse", q: "", net: "all", sort: 0, view: localStorage.getItem("view") === "list" ? "list" : "grid", items: [], loaded: 0, wallet: null, account: null, mine: [], owed: {}, own: "all", sel: null, keep: new Map(), scan: {}}; // keep: yours rows mid-edit, kept across redraws
+const newest = (a, b) => b.listedAt - a.listedAt || b.chain - a.chain || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+const SORTS = [["newest", newest], ["price low", (a, b) => (a.price < b.price ? -1 : a.price > b.price ? 1 : newest(a, b))], ["price high", (a, b) => (a.price > b.price ? -1 : a.price < b.price ? 1 : newest(a, b))]];
 
 // ---------- dom ----------
 function h(tag, props, ...kids) {
@@ -231,15 +250,27 @@ function str(d, at) { // string whose head word is at byte offset `at`
 const own = (id) => (localStorage.getItem("rpc" + id) || "").split(/\s+/).filter((u) => /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/.test(u));
 const rpcList = (id) => own(id).concat(CHAINS[id].rpcs);
 const checked = new Map(); // own url -> its chain id answer, asked once
-async function rpc(id, method, params) {
-  let last;
-  for (const url of rpcList(id)) {
-    try {
-      if (!CHAINS[id].rpcs.includes(url) && (await (checked.get(url) || checked.set(url, post(url, "eth_chainId", []).catch(() => null)).get(url))) !== "0x" + id.toString(16)) continue;
-      return await post(url, method, params);
-    } catch (e) { last = e; }
-  }
-  throw last || new Error("no node answered for " + CHAINS[id].name);
+const HEDGE = 2500;
+// Asks the nodes in order and takes the first answer. A node that fails passes to the next at once; one that is
+// slow gets company after HEDGE ms, so a hung node costs seconds instead of the full timeout.
+function rpc(id, method, params, urls = rpcList(id)) {
+  const mine = own(id);
+  const ask = async (url) => {
+    if (mine.includes(url) && (await (checked.get(url) || checked.set(url, post(url, "eth_chainId", []).catch(() => null)).get(url))) !== "0x" + id.toString(16)) throw new Error("wrong network");
+    return post(url, method, params);
+  };
+  return new Promise((resolve, reject) => {
+    let next = 0, running = 0, done = false, last, timer;
+    const start = () => {
+      clearTimeout(timer);
+      if (done) return;
+      if (next >= urls.length) { if (!running) reject(last || new Error("no node answered for " + CHAINS[id].name)); return; }
+      running++;
+      ask(urls[next++]).then((r) => { done = true; clearTimeout(timer); resolve(r); }, (e) => { last = e; running--; start(); });
+      timer = setTimeout(start, HEDGE);
+    };
+    start();
+  });
 }
 async function post(url, method, params) {
   const r = await fetch(url, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({jsonrpc: "2.0", id: 1, method, params}), signal: AbortSignal.timeout(15000)});
@@ -404,6 +435,7 @@ async function loadAll() {
     if (rows) S.items = S.items.filter((i) => i.chain != id).concat(rows); // swap in place, no flicker
     else S.failed.push(CHAINS[id].name);
     S.loaded++; draw();
+    if (!routed) routed = route();
   }));
 }
 
@@ -466,6 +498,7 @@ window.addEventListener("eip6963:announceProvider", (e) => {
   if (!S.account && localStorage.getItem("wallet") === walletName(e.detail)) queueMicrotask(() => connect(e.detail, null, true).catch(() => {}));
 });
 window.dispatchEvent(new Event("eip6963:requestProvider"));
+const wired = new WeakSet();
 let epoch = 0; // bumps on any wallet account or chain change, cancelling a pending action
 
 async function connect(p, after, silent) {
@@ -477,8 +510,11 @@ async function connect(p, after, silent) {
     if (!a) return;
     S.wallet = p.provider; S.account = a.toLowerCase(); localStorage.setItem("wallet", walletName(p));
   } finally { b.disabled = false; draw(false); }
-  p.provider.on?.("accountsChanged", (x) => { if (S.wallet !== p.provider) return; forget(); S.account = x[0]?.toLowerCase() || null; closePanel(); refreshMine(); });
-  p.provider.on?.("chainChanged", () => epoch++);
+  if (!wired.has(p.provider)) { // once per provider, however often it reconnects
+    wired.add(p.provider);
+    p.provider.on?.("accountsChanged", (x) => { if (S.wallet !== p.provider) return; forget(); S.account = x[0]?.toLowerCase() || null; closePanel(); refreshMine(); });
+    p.provider.on?.("chainChanged", () => { if (S.wallet === p.provider) epoch++; });
+  }
   after ? after() : closePanel();
   refreshMine();
 }
@@ -637,6 +673,7 @@ async function changed(id, nft) {
     const [data, items] = await Promise.all([multi(id, calls), nft && loadChain(id)]);
     if (a !== S.account || run !== loads) return;
     if (nft) {
+      loadStats();
       const d = data.pop();
       S.items = S.items.filter((i) => i.chain !== id).concat(items);
       S.mine = S.mine.filter((i) => key(i) !== key(nft));
@@ -651,7 +688,15 @@ async function changed(id, nft) {
 }
 
 // ---------- views ----------
-const visible = (items = S.items) => items.filter((i) => (S.net === "all" || i.chain == S.net) && `${i.title} ${i.claim}`.toLowerCase().includes(S.q.trim().toLowerCase())).sort(SORTS[S.sort][1]);
+const bountyNo = (i) => i.url?.split("/").pop(); // the number poidh.xyz shows
+function matches(i, q) {
+  if (!q) return true;
+  const n = q.replace(/^#/, "");
+  if (/^\d+$/.test(n) && (String(i.tokenId) === n || bountyNo(i) === n)) return true;
+  if (/^0x[0-9a-f]{2,}$/.test(q) && (i.seller?.startsWith(q) || i.id?.startsWith(q))) return true;
+  return `${i.title} ${i.claim}`.toLowerCase().includes(q);
+}
+const visible = (items = S.items) => items.filter((i) => (S.net === "all" || i.chain == S.net) && matches(i, S.q.trim().toLowerCase())).sort(SORTS[S.sort][1]);
 const owedTotal = () => Object.values(S.owed).reduce((s, x) => s + (x ?? 0n), 0n);
 
 function draw(content = true) {
@@ -660,6 +705,7 @@ function draw(content = true) {
   const owed = owedTotal();
   $("owedChip").hidden = !owed;
   $("owedChip").replaceChildren(xi(owed), h("span", {class: "wide"}, " to withdraw"));
+  pill();
   if (!content) return;
   const was = document.activeElement, sel = was?.matches("input") && [was.selectionStart, was.selectionEnd];
   $("view").replaceChildren(S.tab === "browse" ? browse() : yours());
@@ -673,6 +719,7 @@ function browse() {
   const filtered = () => S.net !== "all" || S.q.trim();
   const hint = S.items.find((i) => i.title)?.title.toLowerCase().split(/\s+/).slice(0, 2).join(" ");
   function render() {
+    pill();
     const items = visible();
     if (S.loaded < 3 && !S.items.length) count.replaceChildren(sk());
     else count.textContent = (filtered() ? `${items.length} of ` : "") + `${S.items.length} for sale` + (S.failed.length ? ` (could not reach ${S.failed.join(", ")})` : "");
@@ -697,7 +744,7 @@ function browse() {
   return h("div", {},
     h("div", {class: "bar"},
       h("label", {class: "search", html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.6"/><path d="m10.5 10.5 3.2 3.2"/></svg>'},
-        h("input", {type: "search", value: S.q, placeholder: hint ? `try "${hint}"` : "search bounties", "aria-label": "search bounties", oninput: (e) => { S.q = e.target.value; render(); }})),
+        h("input", {type: "search", value: S.q, placeholder: hint ? `try "${hint}" or a token id` : "search bounties, token id, seller", "aria-label": "search bounties", oninput: (e) => { S.q = e.target.value; render(); }})),
       seg(["all", 42161, 8453, 1], S.net, (v) => (S.net = v), (v) => CHAINS[v].name, "all networks"),
       count,
       h("button", {class: "sort", onclick: (e) => { S.sort = (S.sort + 1) % 3; e.currentTarget.lastChild.textContent = SORTS[S.sort][0]; render(); }}, "sort ", h("b", {}, SORTS[S.sort][0])),
@@ -772,7 +819,16 @@ function head(i) {
     h2.style.setProperty("--d", -over + "px"); h2.style.setProperty("--t", Math.max(6, over / 25) + "s"); h2.classList.add("run");
   });
   return h("div", {class: "dh"}, h2, h("div", {}, h("span", {html: ICON[i.chain], title: CHAINS[i.chain].name}),
-    h("a", {href: `${SCAN[i.chain]}/nft/${i.collection}/${i.tokenId}`, target: "_blank", rel: "noopener", title: "view on the explorer"}, "#" + i.tokenId)));
+    h("a", {href: `${SCAN[i.chain]}/nft/${i.collection}/${i.tokenId}`, target: "_blank", rel: "noopener", title: "view on the explorer"}, "#" + i.tokenId),
+    i.market ? share(i) : null));
+}
+function share(i) {
+  const url = location.origin + location.pathname + "#" + slug(i);
+  const b = h("button", {class: "share", title: "copy a link to this listing", "aria-label": "copy a link to this listing", onclick: () => {
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) return navigator.share({title: i.title || "proofmart", url}).catch(() => {});
+    navigator.clipboard?.writeText(url).then(() => { b.classList.add("done"); setTimeout(() => b.classList.remove("done"), 1200); }, () => {});
+  }, html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.6.6M9.5 6.5a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.6-.6"/></svg><span>copied</span>'});
+  return b;
 }
 const split = (price, royalty, mine) => h("details", {class: "split"},
   h("summary", {html: `where it goes <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5 6 7.5 9 4.5"/></svg>`}),
@@ -798,11 +854,25 @@ function openPanel(...kids) {
   x.focus({preventScroll: true});
 }
 function closePanel() {
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   if (!document.body.classList.contains("open")) return;
   document.body.classList.remove("open"); behind(false); $("panel").inert = true;
   back?.focus?.({preventScroll: true});
 }
-const openItem = (i) => openPanel(...detail(i, true));
+const slug = (i) => `${SLUG[i.chain]}/${i.v}/${i.tokenId}`;
+const openItem = (i) => { openPanel(...detail(i, true)); history.replaceState(null, "", "#" + slug(i)); };
+// A link names the network, version and token id, as one NFT has at most one listing.
+function route() {
+  const m = /^#(arbitrum|base|mainnet)\/(v[123])\/(\d{1,78})$/.exec(location.hash);
+  if (!m) return true;
+  const chain = +Object.keys(SLUG).find((k) => SLUG[k] === m[1]), done = S.loaded >= 3;
+  const i = S.items.find((x) => x.chain === chain && x.v === m[2] && String(x.tokenId) === m[3]);
+  if (i) { if (S.tab !== "browse") { S.tab = "browse"; draw(); } openItem(i); return true; }
+  if (done) openPanel(h("h2", {}, "not for sale"), h("p", {class: "note"}, `${m[1]} ${m[2]} #${m[3]} is not listed now. it may have sold or been cancelled.`));
+  return done;
+}
+let routed = false;
+addEventListener("hashchange", () => route());
 
 // Strict price: digits with at most 18 decimals, to exact wei.
 function parsePrice(s) {
@@ -867,37 +937,44 @@ function yours() {
     list);
 }
 
-// Your sales: your Listed events joined with the market's Sold events.
-// Public nodes cap how many blocks one eth_getLogs may span, so the range is read in chunks; a refused chunk
-// is halved and retried down to LOG_MIN blocks. Progress is saved per chain and wallet after every chunk, so a
-// visit only reads blocks newer than the last one, and a failed visit resumes where it stopped.
-const LOG_STEP = 5000, LOG_MIN = 250, LOG_REORG = 64, IDS_PER_QUERY = 100;
-const soldKey = (id, me) => `sold:${id}:${me.toLowerCase()}:${MARKET}`;
-function soldCache(id, me) {
-  try { const c = JSON.parse(localStorage.getItem(soldKey(id, me))); if (c && Number.isInteger(c.to) && c.listed && c.sold) return c; } catch {}
-  return {to: CHAINS[id].from - 1, listed: {}, sold: {}};
+// Market activity: every Listed and Sold event per chain. Sold carries no price, so volume and your history both
+// join it to Listed. Public nodes cap how many blocks one eth_getLogs may span, so the range is read in chunks:
+// first on the chain's wide-range node, halving on refusal down to LOG_MIN. Progress is saved after every chunk,
+// so a visit only reads blocks newer than the last one, and a failed visit resumes where it stopped.
+const LOG_MIN = 50, LOG_REORG = 64;
+const logKey = (id) => `log:${id}:${MARKET}`;
+for (const k of Object.keys(localStorage)) if (k.startsWith("sold:")) localStorage.removeItem(k); // the old per-wallet cache
+function logCache(id) {
+  try { const c = JSON.parse(localStorage.getItem(logKey(id))); if (c && Number.isInteger(c.to) && c.listed && c.sold) return c; } catch {}
+  return {to: CHAINS[id].from - 1, listed: {}, sold: {}}; // listed: id -> [seller, collection, tokenId, price]; sold: id -> [at, block]
 }
-async function scanSold(id, me) {
-  const c = soldCache(id, me), head = Number(await rpc(id, "eth_blockNumber", []));
+const scans = {};
+const scanLogs = (id) => (scans[id] ||= scanChain(id).finally(() => delete scans[id])); // callers share a running scan
+async function scanChain(id) {
+  const ch = CHAINS[id], c = logCache(id), urls = [...ch.logs, ...rpcList(id)], hex = (n) => "0x" + n.toString(16);
+  const head = Number(await rpc(id, "eth_blockNumber", []));
   const safe = head - LOG_REORG; // blocks at or below this are treated as final and never re-read
-  let step = LOG_STEP;
-  for (let lo = Math.max(CHAINS[id].from, c.to + 1); lo <= head;) {
-    const hi = Math.min(lo + step - 1, head), range = {address: MARKET, fromBlock: "0x" + lo.toString(16), toBlock: "0x" + hi.toString(16)};
-    try {
-      for (const l of await rpc(id, "eth_getLogs", [{...range, topics: [TOPIC.list, null, "0x" + pad(me)]}]))
-        c.listed[BigInt(l.topics[1]).toString()] = {collection: "0x" + l.topics[3].slice(26), tokenId: word(l.data, 0).toString(), price: word(l.data, 1).toString()};
-      const ids = Object.keys(c.listed).map((x) => "0x" + pad(BigInt(x)));
-      for (let k = 0; k < ids.length; k += IDS_PER_QUERY)
-        for (const l of await rpc(id, "eth_getLogs", [{...range, topics: [TOPIC.buy, ids.slice(k, k + IDS_PER_QUERY)]}]))
-          if (l.topics[0] === TOPIC.buy) c.sold[BigInt(l.topics[1]).toString()] = {at: Number(l.blockTimestamp || 0), block: Number(l.blockNumber)};
-    } catch (err) {
+  let step = ch.logStep;
+  for (let lo = Math.max(ch.from, c.to + 1); lo <= head;) {
+    const hi = Math.min(lo + step - 1, head);
+    let logs;
+    try { logs = await rpc(id, "eth_getLogs", [{address: MARKET, fromBlock: hex(lo), toBlock: hex(hi), topics: [[TOPIC.list, TOPIC.buy]]}], urls); }
+    catch (err) {
       if (step <= LOG_MIN) throw err;
       step = Math.max(LOG_MIN, step >> 1);
       continue;
     }
+    const times = new Map(); // block -> timestamp, for nodes that leave blockTimestamp out
+    for (const l of logs) if (l.topics[0] === TOPIC.buy && !l.blockTimestamp) times.set(l.blockNumber, null);
+    await Promise.all([...times.keys()].map(async (n) => times.set(n, (await rpc(id, "eth_getBlockByNumber", [n, false])).timestamp)));
+    for (const l of logs) {
+      const k = BigInt(l.topics[1]).toString();
+      if (l.topics[0] === TOPIC.list) c.listed[k] = [addr(l.topics[2], 0), addr(l.topics[3], 0), word(l.data, 0).toString(), word(l.data, 1).toString()];
+      else c.sold[k] = [Number(l.blockTimestamp || times.get(l.blockNumber)), Number(l.blockNumber)];
+    }
     lo = hi + 1;
     c.to = Math.min(hi, safe);
-    try { localStorage.setItem(soldKey(id, me), JSON.stringify(c)); } catch {}
+    try { localStorage.setItem(logKey(id), JSON.stringify(c)); } catch {}
   }
   return c;
 }
@@ -906,11 +983,10 @@ async function loadSold() {
   S.sold = null;
   const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
     try {
-      const c = await scanSold(+id, me);
-      const active = new Set(S.items.filter((i) => i.chain === +id).map((i) => BigInt(i.id).toString()));
-      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k] && !active.has(k)).map(([k, b]) => {
-        const l = c.listed[k];
-        return {collection: l.collection, tokenId: BigInt(l.tokenId), price: BigInt(l.price), at: b.at, block: b.block};
+      const c = await scanLogs(+id);
+      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]?.[0] === me).map(([k, [at, block]]) => {
+        const [, collection, tokenId, price] = c.listed[k];
+        return {collection, tokenId: BigInt(tokenId), price: BigInt(price), at, block};
       }));
     } catch (err) { console.warn("history on " + ch.name + " failed:", err); failed.push(ch.name); return []; }
   }));
@@ -919,6 +995,31 @@ async function loadSold() {
   S.soldFailed = failed;
   if (S.tab === "yours") draw();
 }
+
+// ---------- stats pill: listed, 30-day volume and floor, for the network filter in use ----------
+async function loadStats() {
+  await Promise.all(Object.keys(CHAINS).map(async (id) => {
+    try {
+      const c = await scanLogs(+id), since = Date.now() / 1000 - 30 * 86400;
+      let vol = 0n, sales = 0;
+      for (const [k, [at]] of Object.entries(c.sold)) if (at >= since && c.listed[k]) { vol += BigInt(c.listed[k][3]); sales++; }
+      S.stats[id] = {vol, sales};
+    } catch { S.stats[id] = null; }
+    pill();
+  }));
+}
+function pill() {
+  const ids = Object.keys(CHAINS).filter((id) => S.net === "all" || id == S.net), items = S.items.filter((i) => ids.includes(String(i.chain)));
+  const known = S.loaded >= 3 || items.length, st = ids.map((id) => S.stats[id]), floor = items.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
+  const sales = st.reduce((n, x) => n + (x?.sales || 0), 0), missing = ids.filter((id, j) => st[j] === null).map((id) => CHAINS[id].name);
+  const cell = (v, label, title) => h("span", {title}, h("b", {}, v), label);
+  $("pill").replaceChildren(
+    cell(known ? String(items.length) : sk(), "listed"),
+    cell(st.includes(undefined) ? sk() : missing.length === ids.length ? "–" : xi(st.reduce((s, x) => s + (x?.vol || 0n), 0n)), "30d volume",
+      `${sales} sale${sales === 1 ? "" : "s"} in 30 days` + (missing.length ? ` · could not read ${missing.join(", ")}` : "")),
+    cell(!known ? sk() : floor == null ? "–" : xi(floor), "floor"));
+}
+
 const soldRow = (n) => h("div", {class: "item"}, h("div", {class: "irow"}, media(n.image, n.claim),
   h("div", {class: "tt"}, h("div", {}, cut(n.title || n.claim || "#" + n.tokenId, 80)), h("small", {}, tag(n), ` · ${xi(n.price)}`)),
   h("div", {class: "coll"}, tag(n)), h("span", {class: "chip sold"}, "sold"), h("span", {class: "price"}, xi(n.price)), h("span")));
@@ -1027,6 +1128,7 @@ $("rpcBtn").onclick = rpcSettings;
 $("scrim").onclick = closePanel;
 addEventListener("keydown", (e) => { if (e.key !== "Escape") return; const z = document.querySelector(".zoom"); z ? z.remove() : closePanel(); });
 loadAll();
+loadStats();
 </script>
 </body>
 </html>
