@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eWGLk7OxuLx5JRjojlZR44WOwJAxY6D/G6LTm//hQbg='; style-src 'sha256-Fiwll3CXmyrIsZD2HVOZ32jwwcC/suwx+rJ+K6xdEoo='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HNH6dzVxHvuh3StOD8wrzfmDeEQ+QgEXj6xMr2vGJ/c='; style-src 'sha256-mKOY6ehaB2RQVOvWmD3tp9EokUnfFMp/QfG2Nnoq654='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -100,8 +100,18 @@ body.open .scrim{display:block}body.open .panel{transform:none}
 .findwrap summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--chip-ink);font-size:13px}.findwrap summary::-webkit-details-marker{display:none}
 .findwrap summary svg{width:12px;transition:transform .2s}.findwrap[open] summary svg{transform:rotate(180deg)}.findwrap .find{margin-top:12px}
 #walletBtn.out{color:var(--acc-ink);border-color:var(--acc-ink)}
-.claimbox{background:var(--tint);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px}
-.claimbox b{font-weight:500}
+.lore{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--tint);font-size:13px}
+.lore>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font:12.5px var(--mono);color:var(--mute)}.lore>summary::-webkit-details-marker{display:none}
+.lore>summary b{font-weight:500;color:var(--fg)}.lore>summary .sk{width:90px;margin:0}.lore>summary svg{width:12px;flex:none;transition:transform .2s}.lore[open]>summary svg{transform:rotate(180deg)}
+.lore .in{padding:0 14px 14px;display:grid;gap:10px}.lore .in>.sk{width:100%}
+.ask{padding-left:12px;border-left:2px solid var(--strong);line-height:1.5}.ask p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ask .more{font:12px var(--mono);color:var(--chip-ink);text-decoration:none;display:inline-block;margin-top:3px}.ask .more:hover{text-decoration:underline}
+.av{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-3px;margin-right:6px;box-shadow:0 0 0 1.5px var(--card)}
+.ans{display:grid;grid-template-columns:18px 48px 1fr;gap:8px;align-items:center;line-height:1.45;overflow-wrap:anywhere}
+.ans .hook{width:14px;height:22px;border-left:2px solid var(--strong);border-bottom:2px solid var(--strong);border-bottom-left-radius:8px;align-self:start}
+.ans .th{position:relative;width:48px;height:48px}.ans .th .ph{width:48px;height:48px;border-radius:8px;font-size:0}
+.ans .th i{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;background:#1f9d55;color:#fff;font:700 10px/17px var(--sans);text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--tint)}
+@media(prefers-reduced-motion:reduce){.lore>summary svg{transition:none}}
 .facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .facts span:first-child{color:var(--mute)}
 .copy{border:0;background:none;font:13px var(--mono);padding:2px 6px;margin:-2px -6px;border-radius:6px;cursor:copy;transition:background .15s}.copy:hover{background:var(--tint)}
@@ -799,12 +809,11 @@ function detail(i, inPanel) {
   return [
     pic,
     head(i),
-    i.title ? h("div", {class: "claimbox"},
-      h("div", {}, "claim: ", i.url ? h("a", {href: i.url, target: "_blank", rel: "noopener"}, cut(i.claim, 140)) : h("b", {}, cut(i.claim, 140))),
-      i.date ? h("div", {}, (i.amount ? `bounty paid ${xi(i.amount)} · ` : "") + `posted ${date(i.date)}`) : null) : null,
+    lore(i),
     h("div", {class: "facts"},
       h("div", {}, h("span", {}, "seller"), h("a", {href: "#seller/" + i.seller, title: "all listings by " + i.seller, onclick: (e) => { e.preventDefault(); openSeller(i.seller); }}, short(i.seller))),
-      h("div", {}, h("span", {}, "listing"), copy(i.id))),
+      h("div", {}, h("span", {}, "listing"), copy(i.id)),
+      i.listedAt ? h("div", {}, h("span", {}, "listed"), h("span", {}, DAY.format(new Date(i.listedAt * 1000)))) : null),
     h("div", {class: "buybox"},
       h("div", {}, h("small", {}, mineL ? "your price" : "you pay"), h("div", {class: "pay"}, h("b", {title: i.price + " wei"}, xi(i.price)), usdNode(i.price, (v) => `(~${v} USD)`))),
       mineL ? h("button", {class: "btn", onclick: (e) => act(e.currentTarget, (st) => send(i.chain, i.market, call("0x40e58ee5", BigInt(i.id)), 0n, TOPIC.cancel, i.market, st), "cancelled, the nft is back in your wallet")}, "cancel listing")
@@ -817,6 +826,42 @@ function detail(i, inPanel) {
         }, "bought, the nft is in your wallet") : chooseWallet(inPanel && (() => openItem(i))))}, S.account ? "buy" : "connect to buy"),
       split(i.price, royalty, mineL), status)];
 }
+// The bounty behind the photo: what was asked (a quote bar) and the claim that won it (hooked under it, with a ✓).
+// People show as a colour dot made from their address, linking to their poidh profile.
+const DAY = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
+async function loreOf(i) {
+  if (i.lore) return i.lore;
+  const core = CHAINS[i.chain].cols[i.collection].core;
+  const [claim, bounty] = await multi(i.chain, [[core, call("0xa888c2cd", i.tokenId)], [core, call("0xdc2f8744", i.bountyId)]]);
+  const L = {};
+  try { L.claimer = addr(claim, 1); L.claim = str(claim, 160); L.at = Number(word(claim, 6)); } catch {}
+  try { L.issuer = addr(bounty, 1); L.ask = str(bounty, 96); } catch {}
+  return (i.lore = L);
+}
+function dot(a) {
+  if (!a || /^0x0{40}$/.test(a)) return null;
+  const x = a.slice(2), el = h("a", {class: "av", href: "https://poidh.xyz/account/" + a, target: "_blank", rel: "noopener", title: short(a) + " · open on poidh", "aria-label": short(a) + " on poidh"});
+  el.style.background = `conic-gradient(from ${parseInt(x.slice(0, 2), 16)}deg,#${x.slice(2, 8)},#${x.slice(8, 14)},#${x.slice(14, 20)},#${x.slice(2, 8)})`;
+  return el;
+}
+function lore(i) {
+  if (!i.title || i.bountyId == null) return null;
+  const when = h("span", {}, sk()), body = h("div", {class: "in"}, sk(), sk());
+  const box = h("details", {class: "lore"},
+    h("summary", {html: '<b>lore</b><span></span><span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5 6 7.5 9 4.5"/></svg>'}), body);
+  const sum = box.firstChild;
+  sum.children[1].replaceWith(h("span", {}, i.amount ? "bounty " + xi(i.amount) : "bounty"));
+  sum.children[2].replaceWith(when);
+  loreOf(i).then((L) => {
+    when.textContent = L.at ? "claimed " + DAY.format(new Date(L.at * 1000)) : i.date ? "posted " + DAY.format(new Date(Number(i.date) * 1000)) : "";
+    const thumb = media(i.image, i.claim);
+    body.replaceChildren(
+      L.ask ? h("div", {class: "ask"}, h("p", {}, dot(L.issuer), L.ask), i.url ? h("a", {class: "more", href: i.url, target: "_blank", rel: "noopener"}, "read on poidh ↗") : null) : null,
+      h("div", {class: "ans"}, h("span", {class: "hook"}), h("span", {class: "th"}, thumb, h("i", {"aria-label": "winning claim"}, "✓")), h("span", {}, dot(L.claimer), L.claim || i.claim)));
+  }).catch(() => { when.textContent = ""; body.replaceChildren(h("p", {class: "note err"}, "could not load the story; try again later")); });
+  return box;
+}
+
 // Title on the left, scrolling when it does not fit; network, version and token id on the right, the id linking to the explorer.
 function head(i) {
   const name = h("span", {}, i.title || i.claim || "#" + i.tokenId), h2 = h("h2", {title: name.textContent}, name);
