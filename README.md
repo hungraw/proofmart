@@ -4,7 +4,7 @@
 
 <p align="center">Buy and sell the winning photos of <a href="https://poidh.xyz">poidh</a> bounties on Arbitrum, Base and Ethereum.</p>
 
-<p align="center"><a href="https://proofmart.pages.dev"><b>Open the app</b></a></p>
+<p align="center"><a href="https://proofmart.pages.dev"><b>Open the app</b></a> · <a href="https://proofmart.id.wei.limo">served from Ethereum</a></p>
 
 <br>
 
@@ -15,7 +15,6 @@
 - Connect a wallet and buy any listing. The NFT arrives in the same transaction.
 - To sell, open "yours", set a price and approve that one NFT. It waits in the market until it sells or you cancel.
 - Sale proceeds and royalties collect in the market until you press "withdraw".
-- "history" in "yours" lists everything you have sold.
 
 ## How it works
 
@@ -92,6 +91,8 @@ The app is static. `app/_headers` stops other sites framing it on Cloudflare Pag
 ```bash
 npx wrangler pages deploy app --project-name proofmart
 ```
+
+The same page is stored on Ethereum and served by the .wei gateway. `onchain/` builds, checks and deploys that copy.
 
 ## Licence
 

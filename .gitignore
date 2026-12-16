@@ -1,16 +1,9 @@
-PLAN.md
 out/
 cache/
 broadcast/
+node_modules/
 .env
 .impeccable/
-PRODUCT.md
+.wrangler/
 __pycache__/
 .DS_Store
-
-# wrangler files
-.wrangler
-.dev.vars*
-!.dev.vars.example
-!.env.example
-.wrangler/
