@@ -2,7 +2,7 @@
 # dependencies = ["fonttools", "brotli", "zopfli"]
 # ///
 # uv run build.py <chunk address>: builds the page server and data chunk for app/index.html into out/.
-import base64, io, json, math, re, subprocess, sys, zlib
+import base64, io, json, math, os, re, subprocess, sys, zlib
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -10,7 +10,7 @@ import zopfli.zopfli as Z
 
 HERE = Path(__file__).parent
 OUT = HERE / 'out'
-SOLC = Path.home() / 'Library/Application Support/svm/0.8.39/solc-0.8.39'
+SOLC = os.environ.get('SOLC') or Path.home() / 'Library/Application Support/svm/0.8.39/solc-0.8.39'
 CHUNK = sys.argv[1]
 OUT.mkdir(exist_ok=True)
 
@@ -30,6 +30,7 @@ page = re.sub(r'(url\(data:font/woff2;base64,)([A-Za-z0-9+/=]+)(\))', lambda m: 
 subprocess.run(['node', HERE / 'minify.mjs', OUT / 'fonts.html', OUT / 'app.html'], check=True)
 subprocess.run([sys.executable, HERE.parent / 'app/csp.py', OUT / 'app.html'], check=True)
 html = (OUT / 'app.html').read_bytes()
+assert html.count(b'<script') == 1, 'the loader splits the page at its only <script'
 
 # 3. Deflate; the browser inflates it with DecompressionStream, which costs no gas.
 d = Z.compress(html, numiterations=60, gzip_mode=0)[2:-4]
@@ -38,7 +39,7 @@ assert zlib.decompress(d, -15) == html
 # 4. html() returns this shell: the deflated page as base64, and a loader that inflates and writes it.
 LOADER = ("(async()=>{const s=document.scripts[0].text,b=Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"
           "t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(),i=t.lastIndexOf('<script');"
-          "document.open();document.write(t.slice(0,i));await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));document.write(t.slice(i));document.close()})()")
+          "document.open();document.write(t.slice(0,i));await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,100)});document.write(t.slice(i));document.close()})()")
 pre = b'<!doctype html><script type=x>'
 post = ('</script><script>' + LOADER + '</script>').encode()
 (OUT / 'packed.html').write_bytes(pre + base64.b64encode(d) + post)

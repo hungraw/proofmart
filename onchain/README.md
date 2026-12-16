@@ -26,7 +26,10 @@ N=$(cast nonce -r $R $ME)
 uv run build.py $(cast compute-address $ME --nonce $N | awk '{print $NF}')
 cast send -r $R --account poidh-deployer --password '' --create 0x$(cat out/chunk.init)
 cast send -r $R --account poidh-deployer --password '' --create 0x$(cat out/server.init)
-cast compute-address $ME --nonce $((N+1))
+S=$(cast compute-address $ME --nonce $((N+1)) | awk '{print $NF}')
+cast call -r $R $S 'html()(string)' --json | python3 -c "import json,sys; assert json.load(sys.stdin)[0]==open('out/packed.html').read(); print('html() matches')"
 ```
 
-Then point the name at the new server: on the Wei Name Service contract `0x0000000000696760E15f265e828DB644A0c242EB`, call `setAddr(tokenId, server)`. The old server stays readable at its `0x…wei.limo` address.
+Send nothing else from the deploy key between the two sends: the server hard-codes the chunk's address, which depends on the nonce. If the chunk send fails or is replaced, start again from `build.py`.
+
+Only once `html()` matches, open `https://$S.wei.limo` and check it, then point the name at the new server: on the Wei Name Service contract `0x0000000000696760E15f265e828DB644A0c242EB`, call `setAddr(tokenId, server)`. The old server stays readable at its `0x…wei.limo` address.
