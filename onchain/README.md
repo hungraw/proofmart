@@ -21,11 +21,11 @@ The data chunk is deployed first, so the server can hard-code its address.
 
 ```bash
 R=https://ethereum-rpc.publicnode.com
-ME=$(cast wallet address --account poidh-deployer --password '')
+ME=$(cast wallet address --account poidh-deployer --password "$(security find-generic-password -s poidh-deployer -w)")
 N=$(cast nonce -r $R $ME)
 uv run build.py $(cast compute-address $ME --nonce $N | awk '{print $NF}')
-cast send -r $R --account poidh-deployer --password '' --create 0x$(cat out/chunk.init)
-cast send -r $R --account poidh-deployer --password '' --create 0x$(cat out/server.init)
+cast send -r $R --account poidh-deployer --password "$(security find-generic-password -s poidh-deployer -w)" --create 0x$(cat out/chunk.init)
+cast send -r $R --account poidh-deployer --password "$(security find-generic-password -s poidh-deployer -w)" --create 0x$(cat out/server.init)
 S=$(cast compute-address $ME --nonce $((N+1)) | awk '{print $NF}')
 cast call -r $R $S 'html()(string)' --json | python3 -c "import json,sys; assert json.load(sys.stdin)[0]==open('out/packed.html').read(); print('html() matches')"
 ```
