@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-70Xls3fA4IJuJfCLT7UJXhKzOPQIsMYNN3QW2NiUlIQ='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VZNLwCw3+tcqfen2pCswrCTg7xnkbFsEFgBUZ1QTZ2g='; style-src 'sha256-Xh34RLVyd9kbgn7UI2qXBE05f/f7SJEt/8IKhhfLsFQ='; img-src https: data: blob:; font-src data:; connect-src https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://beige-impossible-dragon-883.mypinata.cloud" crossorigin>
@@ -215,14 +215,14 @@ const MARKET = "0x982fdb7ff3d14a9196f1db143ae505715e1f9c61";
 // sha-256 of each market's runtime code; nothing is signed against a market whose code differs
 const CODE = {42161: "ffc0791f6d80e23d310da50626ca1a62b632575fd88030894a0de6ebb7f57f74", 8453: "cec00a6390295a3b7c0720136289d4ecd027cdd958c46861867b862fff5db2b4", 1: "c29ade8b5dfde0c31e2aff0abdb238e045313be7d60d6aadfdfbfc568f7403dd"};
 const CHAINS = {
-  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.drpc.org", "https://arbitrum.gateway.tenderly.co", "https://arbitrum-one.public.blastapi.io", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675, logs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum.gateway.tenderly.co"], logStep: 10000000,
+  42161: {name: "arbitrum", rpcs: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.drpc.org", "https://arbitrum.gateway.tenderly.co", "https://arbitrum-one.public.blastapi.io", "https://1rpc.io/arb"], markets: [MARKET], from: 532895675, logStep: 10000000,
     cols: {"0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940": {v: "v1", core: "0xdffe8a4a4103f968ffd61fd082d08c41dcf9b940", page: null},
            "0xb6d8bb6a1af532059fef73ca7deca20dc2b501b2": {v: "v2", core: "0x0aa50ce0d724cc28f8f7af4630c32377b4d5c27d", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 180}}},
-  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org", "https://base.gateway.tenderly.co", "https://base-mainnet.public.blastapi.io", "https://1rpc.io/base"], markets: [MARKET], from: 69796342, logs: ["https://base-rpc.publicnode.com"], logStep: 50000,
+  8453: {name: "base", rpcs: ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org", "https://base.gateway.tenderly.co", "https://base-mainnet.public.blastapi.io", "https://1rpc.io/base"], markets: [MARKET], from: 69796342, logStep: 50000,
     cols: {"0x28ca8a9686296cbc0848a4ae0c020e28d9bc8da2": {v: "v2", core: "0xb502c5856f7244dccdd0264a541cc25675353d39", page: 0},
            "0x27e117cc9a8da363442e7bd0618939e3eeeacf6a": {v: "v3", core: "0x5555fa783936c260f77385b4e153b9725fef1719", page: 986}}},
-  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://rpc.mevblocker.io", "https://rpc.flashbots.net", "https://mainnet.gateway.tenderly.co", "https://eth-mainnet.public.blastapi.io", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069, logs: ["https://mainnet.gateway.tenderly.co", "https://ethereum-rpc.publicnode.com", "https://rpc.mevblocker.io"], logStep: 1000000,
+  1: {name: "mainnet", rpcs: ["https://eth.drpc.org", "https://ethereum-rpc.publicnode.com", "https://rpc.mevblocker.io", "https://rpc.flashbots.net", "https://mainnet.gateway.tenderly.co", "https://eth-mainnet.public.blastapi.io", "https://1rpc.io/eth"], markets: [MARKET], from: 26620069, logStep: 10000,
     cols: {"0x9c5f45d5e1382e4058d334d93c6c01442012a4d9": {v: "v3", core: "0xe731dfadbff20542e10d09d26fc71445c70d4232", page: 0}}},
 };
 // runtime code of contracts/src/ListingsReader.sol (forge inspect ListingsReader deployedBytecode --optimize), never deployed:
@@ -587,7 +587,7 @@ async function connect(p, after, silent) {
   refreshMine();
 }
 function forget() { // everything tied to the last account
-  epoch++; S.mine = []; S.owed = {}; S.scan = {}; S.keep.clear(); S.note = ""; S.own = "all"; S.sold = undefined; busy.clear(); finder = null; pending = null;
+  epoch++; S.mine = []; S.owed = {}; S.scan = {}; S.keep.clear(); S.note = ""; S.own = "all"; busy.clear(); finder = null; pending = null;
 }
 function chooseWallet(after) {
   const list = providers.length ? providers : window.ethereum ? [{info: {name: "browser wallet", uuid: "w"}, provider: window.ethereum}] : [];
@@ -1108,17 +1108,14 @@ function quickList() {
 function yours() {
   if (!S.account) return h("main", {}, h("div", {class: "yhead"}, h("h1", {}, "yours")),
     h("p", {class: "mute"}, "connect a wallet to sell your poidh nfts and withdraw what they earn."), h("button", {class: "btn primary gap", onclick: () => chooseWallet()}, "connect a wallet"));
-  const listed = S.items.filter((i) => i.seller === S.account), sets = {all: [...listed, ...S.mine], listed, unlisted: S.mine, history: S.sold || []};
+  const listed = S.items.filter((i) => i.seller === S.account), sets = {all: [...listed, ...S.mine], listed, unlisted: S.mine};
   const live = new Set(sets.all.map(key));
   for (const k of S.keep.keys()) if (!live.has(k)) S.keep.delete(k);
   const nets = (st) => Object.keys(CHAINS).filter((id) => S.scan[id] === st).map((id) => CHAINS[id].name).join(", ");
   const checking = nets("checking"), failed = nets("failed");
   const list = h("div", {class: "inv"});
   const render = () => {
-    const rows = sets[S.own], past = S.own === "history";
-    if (past) return list.replaceChildren(h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "sold for"), h("span")),
-      ...(S.sold === null ? [0, 1, 2].map(skRow) : rows.length ? rows.map(soldRow) : S.soldFailed?.length ? [] : [h("p", {class: "empty"}, "nothing sold yet")]),
-      ...(S.sold !== null && S.soldFailed?.length ? [h("p", {class: "note err"}, `could not load history on ${S.soldFailed.join(", ")}`)] : []));
+    const rows = sets[S.own];
     list.replaceChildren(h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "price"), h("span")),
       ...(rows.length ? rows.map(item) : checking ? [0, 1, 2].map(skRow) : [h("p", {class: "empty"}, S.failed.length && S.own !== "unlisted" ? `could not load listings on ${S.failed.join(", ")}` : S.own === "listed" ? "nothing listed" : "no poidh nfts in this wallet")]), addById());
   };
@@ -1126,62 +1123,13 @@ function yours() {
   return h("main", {},
     h("div", {class: "yhead"}, h("h1", {}, "yours"), owedBar()),
     h("div", {class: "ownbar"}, h("div", {class: "seg own"}, Object.keys(sets).map((k) => h("button", {class: k === S.own ? "on" : "", onclick: (e) => {
-      e.currentTarget.parentNode.querySelector(".on").classList.remove("on"); e.currentTarget.classList.add("on"); S.own = k; if (k === "history" && S.sold === undefined) loadSold(); render();
-    }}, k + " ", k === "history" && !S.sold ? null : h("b", {}, sets[k].length)))),
+      e.currentTarget.parentNode.querySelector(".on").classList.remove("on"); e.currentTarget.classList.add("on"); S.own = k; render();
+    }}, k + " ", h("b", {}, sets[k].length)))),
       checking ? h("span", {class: "note"}, `checking ${checking}…`) : failed ? h("span", {class: "note err"}, `could not check ${failed} · `, h("button", {class: "linkish", onclick: () => { pending = null; refreshMine(); }}, "retry")) : null),
     list);
 }
 
-// Market activity: every Listed and Sold event per chain. Sold carries no price, so volume and your history both
-// join it to Listed. Public nodes cap how many blocks one eth_getLogs may span, so the range is read in chunks:
-// first on the chain's wide-range node, halving on refusal down to LOG_MIN. Progress is saved after every chunk,
-// so a visit only reads blocks newer than the last one, and a failed visit resumes where it stopped.
 const LOG_MIN = 50, LOG_REORG = 64;
-const logKey = (id) => `log:${id}:${MARKET}`;
-for (const k of Object.keys(localStorage)) if (k.startsWith("sold:")) localStorage.removeItem(k); // the old per-wallet cache
-function logCache(id) {
-  try { const c = JSON.parse(localStorage.getItem(logKey(id))); if (c && Number.isInteger(c.to) && c.listed && c.sold) return c; } catch {}
-  return {to: CHAINS[id].from - 1, listed: {}, sold: {}}; // listed: id -> [seller, collection, tokenId, price]; sold: id -> [at, block]
-}
-const scans = {};
-const scanLogs = (id) => (scans[id] ||= scanChain(id).finally(() => delete scans[id])); // callers share a running scan
-async function scanChain(id) {
-  const ch = CHAINS[id], c = logCache(id), urls = [...new Set([...ch.logs, ...rpcList(id)])], hex = (n) => "0x" + n.toString(16);
-  const head = Number(await rpc(id, "eth_blockNumber", []));
-  const safe = head - LOG_REORG; // blocks at or below this are treated as final and never re-read
-  let step = ch.logStep;
-  for (let lo = Math.max(ch.from, c.to + 1); lo <= head;) {
-    const hi = Math.min(lo + step - 1, head);
-    let logs;
-    try { logs = await rpc(id, "eth_getLogs", [{address: MARKET, fromBlock: hex(lo), toBlock: hex(hi), topics: [[TOPIC.list, TOPIC.buy]]}], urls); }
-    catch (err) {
-      if (step <= LOG_MIN) throw err;
-      step = Math.max(LOG_MIN, Math.min(step, hi - lo + 1) >> 1); // halve the range actually asked for, not a step bigger than it
-      continue;
-    }
-    const times = new Map(); // block -> timestamp, for nodes that leave blockTimestamp out
-    for (const l of logs) if (l.topics[0] === TOPIC.buy && !l.blockTimestamp) times.set(l.blockNumber, null);
-    await Promise.all([...times.keys()].map(async (n) => times.set(n, (await rpc(id, "eth_getBlockByNumber", [n, false])).timestamp)));
-    for (const l of logs) {
-      const k = BigInt(l.topics[1]).toString();
-      if (l.topics[0] === TOPIC.list) c.listed[k] = [addr(l.topics[2], 0), addr(l.topics[3], 0), word(l.data, 0).toString(), word(l.data, 1).toString()];
-      else c.sold[k] = [Number(l.blockTimestamp || times.get(l.blockNumber)), Number(l.blockNumber)];
-    }
-    lo = hi + 1;
-    step = Math.min(ch.logStep, step * 2); // a busy node (429) no longer leaves the scan crawling at LOG_MIN for good
-    c.to = Math.min(hi, safe);
-    try { localStorage.setItem(logKey(id), JSON.stringify(c)); } catch {}
-  }
-  return c;
-}
-async function loadSold() {
-  const me = S.account, e = epoch;
-  S.sold = null;
-  const {rows, failed} = await soldBy(me);
-  if (e !== epoch || S.account !== me) return;
-  S.sold = rows; S.soldFailed = failed;
-  if (S.tab === "yours") draw();
-}
 
 // ---------- usd: Chainlink's ETH/USD feed on Ethereum, read once per visit ----------
 const FEED = "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419";
@@ -1201,25 +1149,11 @@ async function loadUsd() {
 }
 
 // ---------- seller page ----------
-async function soldBy(a) { // a seller's sales on every chain, newest first
-  const failed = [];
-  const found = await Promise.all(Object.entries(CHAINS).map(async ([id, ch]) => {
-    try {
-      const c = await Promise.race([scanLogs(+id), new Promise((_, no) => setTimeout(() => no(new Error("history scan too slow")), 25000))]); // the scan keeps going and saves its place
-      return await describe(+id, Object.entries(c.sold).filter(([k]) => c.listed[k]?.[0] === a).map(([k, [at, block]]) => {
-        const [, collection, tokenId, price] = c.listed[k];
-        return {collection, tokenId: BigInt(tokenId), price: BigInt(price), at, block};
-      }));
-    } catch (err) { console.warn("sales on " + ch.name + " failed:", err); failed.push(ch.name); return []; }
-  }));
-  return {rows: found.flat().sort((x, y) => y.at - x.at || y.block - x.block), failed};
-}
 function openSeller(a) {
   closePanel();
-  Object.assign(S, {tab: "seller", seller: a, sellerTab: "sale", sellerSold: undefined});
+  Object.assign(S, {tab: "seller", seller: a});
   history.replaceState(null, "", "#seller/" + a);
   draw(); scrollTo(0, 0);
-  soldBy(a).then((r) => { if (S.seller !== a) return; S.sellerSold = r; if (S.tab === "seller") { draw(); document.querySelectorAll(".owedbar .orow:nth-last-child(-n+2) .mono,.inv .item,.seg.own b").forEach((el) => soften(el)); } });
 }
 function goBrowse() {
   closePanel(); S.tab = "browse";
@@ -1227,29 +1161,19 @@ function goBrowse() {
   draw(); scrollTo(0, 0);
 }
 function sellerView() {
-  const a = S.seller, listed = S.items.filter((i) => i.seller === a).sort(newest), sold = S.sellerSold;
-  const chains = [...new Set([...listed, ...(sold?.rows || [])].map((i) => i.chain))].sort();
+  const a = S.seller, listed = S.items.filter((i) => i.seller === a).sort(newest);
+  const chains = [...new Set(listed.map((i) => i.chain))].sort();
   const out = (href, text) => h("a", {href, target: "_blank", rel: "noopener"}, text + " ↗");
   const name = h("button", {class: "addr", title: "copy " + a, onclick: () => navigator.clipboard?.writeText(a).then(() => { name.textContent = "copied"; setTimeout(() => (name.textContent = short(a)), 1000); }, () => {})}, short(a));
   const stat = (k, v) => h("div", {class: "orow"}, h("span", {}, k), h("span", {class: "mono"}, v));
   const floor = listed.reduce((m, i) => (m == null || i.price < m ? i.price : m), null);
-  const list = h("div");
-  const render = () => list.replaceChildren(S.sellerTab === "sale"
-    ? (listed.length ? h("div", {class: "grid"}, listed.map((i) => (i.card ||= card(i)))) : h("p", {class: "empty"}, S.loaded < 3 ? "loading…" : "nothing for sale"))
-    : h("div", {class: "inv"}, h("div", {class: "irow cols"}, h("span"), h("span", {}, "bounty"), h("span", {}, "collection"), h("span", {}, "status"), h("span", {}, "sold for"), h("span")),
-        ...(!sold ? [0, 1, 2].map(skRow) : sold.rows.length ? sold.rows.map(soldRow) : [h("p", {class: "empty"}, "nothing sold yet")]),
-        ...(sold?.failed.length ? [h("p", {class: "note err"}, `could not load sales on ${sold.failed.join(", ")}`)] : [])));
-  render();
+  const list = listed.length ? h("div", {class: "grid"}, listed.map((i) => (i.card ||= card(i)))) : h("p", {class: "empty"}, S.loaded < 3 ? "loading…" : "nothing for sale");
   return h("main", {},
     h("div", {class: "yhead shead"},
       h("div", {}, h("a", {href: "./", class: "back", onclick: (e) => { e.preventDefault(); goBrowse(); }}, "← browse"),
         h("div", {class: "sname"}, h("h1", {}, name), h("span", {class: "slinks"}, (chains.length ? chains : [8453]).map((id) => out(`${SCAN[id]}/address/${a}`, SCAN[id].split("//")[1].split(".")[0])), out(`https://poidh.xyz/account/${a}`, "poidh")))),
       h("div", {class: "owedbar"}, h("div", {class: "ohead"}, h("b", {}, "seller stats")),
-        stat("listed now", String(listed.length)), stat("floor", floor == null ? "–" : xi(floor)),
-        stat("sold", sold ? String(sold.rows.length) : sk()), stat("sold for", sold ? xi(sold.rows.reduce((t, r) => t + r.price, 0n)) : sk()))),
-    h("div", {class: "seg own"}, [["sale", "for sale", listed.length], ["sold", "sold", sold?.rows.length]].map(([k, label, n]) => h("button", {class: k === S.sellerTab ? "on" : "", onclick: (e) => {
-      e.currentTarget.parentNode.querySelector(".on").classList.remove("on"); e.currentTarget.classList.add("on"); S.sellerTab = k; render();
-    }}, label + " ", n == null ? null : h("b", {}, n)))),
+        stat("listed now", String(listed.length)), stat("floor", floor == null ? "–" : xi(floor)))),
     list);
 }
 
@@ -1258,13 +1182,13 @@ function sellerView() {
 // cached, so a later visit only reads the blocks since. The price is the buying transaction's value.
 const lastKey = (id) => `last:${id}:${MARKET}`;
 async function lastSale(id) {
-  const ch = CHAINS[id], urls = [...new Set([...ch.logs, ...rpcList(id)])], hex = (n) => "0x" + n.toString(16);
+  const ch = CHAINS[id], urls = rpcList(id), hex = (n) => "0x" + n.toString(16);
   let c = {to: ch.from - 1, sale: null};
   try { c = {...c, ...JSON.parse(localStorage.getItem(lastKey(id)))}; } catch {}
   const head = Number(await rpc(id, "eth_blockNumber", []));
   let step = ch.logStep, hi = head, found = null;
   for (let calls = 0; hi > c.to && !found; calls++) {
-    if (calls >= 30) throw new Error("last sale too far back"); // gives up for this visit; nothing half-read is saved
+    if (calls >= 30) break; // no sale in this many pieces: counts as none recently, and later visits start from here
     const lo = Math.max(c.to + 1, hi - step + 1);
     let logs;
     try { logs = await rpc(id, "eth_getLogs", [{address: MARKET, fromBlock: hex(lo), toBlock: hex(hi), topics: [TOPIC.buy]}], urls); }
@@ -1295,7 +1219,7 @@ function pill() {
   const el = $("pill"), vals = [
     [known ? String(items.length) : null, "listed", "", 10],
     [waiting ? null : last ? xi(last.price) : "–", "last sale",
-      (last ? `sold ${ago(last.at)} on ${CHAINS[last.id].name}, ${DAY.format(new Date(last.at * 1000))}` : "no sales yet") + (missing.length ? ` · could not read ${missing.join(", ")}` : ""), 52],
+      (last ? `sold ${ago(last.at)} on ${CHAINS[last.id].name}, ${DAY.format(new Date(last.at * 1000))}` : waiting ? "" : "no recent sales") + (missing.length ? ` · could not read ${missing.join(", ")}` : ""), 52],
     [!known ? null : floor == null ? "–" : xi(floor), "floor", "", 52]];
   if (el.children.length !== 3) el.replaceChildren(...vals.map(([, label]) => h("span", {}, h("b"), label)));
   vals.forEach(([v, , title, w], j) => { // only what changed is touched, so redraws never flicker
@@ -1308,10 +1232,6 @@ function pill() {
     else { b.textContent = v; if (was) soften(b); }
   });
 }
-
-const soldRow = (n) => h("div", {class: "item"}, h("div", {class: "irow"}, media(n.image, n.claim),
-  h("div", {class: "tt"}, h("div", {}, cut(n.title || n.claim || "#" + n.tokenId, 80)), h("small", {}, tag(n), ` · ${xi(n.price)}`)),
-  h("div", {class: "coll"}, tag(n)), h("span", {class: "chip sold"}, "sold"), h("span", {class: "price"}, xi(n.price)), h("span")));
 
 const busy = new Set(); // chains with a withdrawal in flight
 function owedBar() {
